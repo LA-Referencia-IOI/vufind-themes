@@ -1,0 +1,164 @@
+/* Change variables to change colors and values through-out the theme */
+$image-path: "../../la-referencia/images";
+$dark-green: #137752;
+/* Bootstrap variables as well */
+$primary: #3a5180;
+$secondary: #04799c;
+$navbar-dark-color: white;
+$grid-gutter-width: 20px;
+
+@import "bootstrap";
+/* Include bootstrap theme's scss base */
+
+/* You can organize these styles in separate files and @import them */
+@import "home-page";
+
+/* Change specific styles below */
+body {
+  font-family: 'Titilium', sans-serif;
+  padding-inline: 1rem;
+  font-size: 14px;
+  color: #333;
+  // background-color: #3a518019;
+}
+
+header {
+  font-size: 16px;
+  color: $dark-green;
+
+  .banner {
+    padding: 0;
+  }
+}
+
+.navbar-nav {
+  align-items: center;
+}
+
+.nav-item {
+  font-weight: 600 !important;
+}
+
+.nav>li>a, .nav>li>button {
+  padding-top: .5rem;
+  padding-bottom: .5rem;
+  border-radius: 8px;
+  transition: all ease .3s
+}
+
+.nav>li>a:hover, .nav>li>button:hover {
+  outline: none;
+  border-radius: 8px;
+  transition: all ease .3s;
+  background-color: #04799c;
+}
+
+#content {
+  padding-block: 1px;
+  /* fix margin gap */
+
+  border-style: solid;
+  border-width: 1px;
+  border-color: lab(90.952% 0 -.0000119209);
+  border-radius: 12px;
+}
+
+.container {
+  padding-inline: 2rem;
+  border-inline: 2px solid $dark-green;
+  background-color: transparent;
+  // border-radius: 0;
+  max-width: 1320px;
+
+  
+
+}
+.container, .footer {
+  border: none;
+
+  
+}
+
+.search .container .navbar {
+  margin: 0;
+  padding-inline: 0;
+}
+
+.search-header > a {
+  margin-top: 6px;
+  margin-right: 10px;
+  text-decoration: none;
+}
+.pager {
+  justify-content: start;
+}
+.result {
+  margin-bottom: 1rem;
+}
+
+.facet, .facet-group .title {
+  padding: .7rem;
+  color: $primary;
+}
+.result {
+  background-color: #fff;
+  border-radius: 8px;
+  // box-shadow: .5px .5px 4px 0px rgba(115,115,115,0.17);
+  border-style: solid;
+  border-width: 1px;
+  border-color: lab(90.952% 0 -.0000119209);
+}
+.facet-group{}
+
+.facet-group .facet {
+  border: none;
+}
+
+
+.facet-group .collapse, .facet-group .title {
+  border: none;
+}
+
+.main-link, .result .title {
+  text-decoration: none;
+}
+
+.form-control, .form-select {
+  border-style: solid;
+  border-width: 1px;
+  border-color: lab(90.952% 0 -.0000119209);
+}
+
+.main-link .badge {
+  background-color: $secondary;
+}
+
+footer .container {
+  border-bottom: 2px solid #137752;
+}
+.alert {
+  padding: 8px;
+}
+
+/* Fix breadcrumbs margins */
+.breadcrumbs {
+  .container {
+    // background-color: $breadcrumb-bg;
+    padding: 1rem 0px 1rem 0px;
+
+  }
+
+  .breadcrumb {
+    margin: 0;
+    padding-inline: 28px;
+  }
+}
+
+.searchForm .searchForm-query #searchForm-reset {
+  aspect-ratio: 1;
+  width: 1.7rem;
+  margin-inline-end: 0.125rem;
+  line-height: 1;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.2);
+}
+
