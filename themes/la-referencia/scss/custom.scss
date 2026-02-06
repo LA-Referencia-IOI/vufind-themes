@@ -16,10 +16,20 @@ $grid-gutter-width: 20px;
 /* Change specific styles below */
 body {
   font-family: 'Titilium', sans-serif;
-  padding-inline: 1rem;
+  // padding-inline: 1rem;
   font-size: 14px;
   color: #333;
   // background-color: #3a518019;
+}
+
+.template-name-home {
+  #content {
+    border: none;
+  }
+}
+
+.template-name-results footer, .template-name-view footer {
+  margin-top: 4rem;
 }
 
 header {
@@ -70,17 +80,16 @@ header {
   // border-radius: 0;
   max-width: 1320px;
 
-  
-
 }
 .container, .footer {
   border: none;
-
-  
 }
 
-.search .container .navbar {
-  margin: 0;
+.mainbody.right {
+  padding-left: 2rem;
+}
+.hidden-print .container {
+  // margin: 0;
   padding-inline: 0;
 }
 
@@ -89,26 +98,40 @@ header {
   margin-right: 10px;
   text-decoration: none;
 }
+
+.search-stats {
+  padding: 0;
+}
+
+.search-header {
+  padding: 1.9rem 0 1rem 
+}
+
 .pager {
   justify-content: start;
 }
+.pager li>a {
+  border: none;
+}
+
 .result {
   margin-bottom: 1rem;
 }
 
+.result-body {
+  padding-bottom: 1rem;
+}
 .facet, .facet-group .title {
-  padding: .7rem;
+  padding: .4rem;
   color: $primary;
 }
-.result {
+.result, .facet-group {
   background-color: #fff;
   border-radius: 8px;
-  // box-shadow: .5px .5px 4px 0px rgba(115,115,115,0.17);
   border-style: solid;
   border-width: 1px;
   border-color: lab(90.952% 0 -.0000119209);
 }
-.facet-group{}
 
 .facet-group .facet {
   border: none;
@@ -130,12 +153,30 @@ header {
 }
 
 .main-link .badge {
+  background-color: transparent;
+  border: 1px solid $primary;
+  color: $primary;
+  border-radius: 4px;
+}
+
+.sidebar h3 {
+  margin-left: 6px;
+}
+
+.slider-container .noUi-horizontal .noUi-connect {
+  box-shadow: none;
   background-color: $secondary;
 }
 
-footer .container {
-  border-bottom: 2px solid #137752;
+.slider-container .noUi-horizontal .noUi-connects {
+  box-sizing: none;
+  background: #ededed;
 }
+
+.slider-container .noUi-horizontal .noUi-handle {
+  border-radius: 10px;
+}
+
 .alert {
   padding: 8px;
 }
@@ -151,6 +192,7 @@ footer .container {
   .breadcrumb {
     margin: 0;
     padding-inline: 28px;
+    border-radius: 6px;
   }
 }
 
@@ -162,3 +204,61 @@ footer .container {
   box-shadow: 0 0 0 1px rgb(0 0 0 / 0.2);
 }
 
+.searchForm .advanced-search-link {
+  text-decoration: none;
+}
+
+// Estilos del Footer
+footer {
+    // Si quieres cambiar el color de fondo desde SCSS en lugar de inline styles:
+    // background-color: #1e293b; 
+    max-width: none;
+
+    h5 {
+        letter-spacing: 1px; // Separa un poco las letras de los títulos
+        font-size: 0.9rem;   // Títulos no muy gigantes
+    }
+
+    .footer-link {
+        color: #94a3b8; // Un gris azulado claro
+        transition: all 0.3s ease;
+
+        &:hover {
+            color: #ffffff; // Blanco brillante al pasar el mouse
+            padding-left: 5px; // Pequeño movimiento a la derecha
+        }
+    }
+    
+    // Ajuste para el link de Powered By si VuFind le pone estilos raros
+    .poweredby a {
+        color: #94a3b8;
+        text-decoration: none;
+        &:hover { color: #fff; }
+    }
+} 
+
+@media (max-width: 768px) {
+  .hidden-print .container {
+    padding-inline: 1rem;
+  }
+  .searchForm-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+  }
+  .template-name-home {
+    .main .container .container {
+      padding-inline: 0;
+    }
+  }
+  .mainbody.right {
+    padding-left: 0;
+  }
+  #content {
+    padding-block: 0;
+    border: none;
+  }
+  .search-header {
+    padding-top: 0;
+  }
+}
