@@ -1,0 +1,68 @@
+<footer class="hidden-print pt-5 pb-3" style="background-color: #3a5180; color: #04BAB8;">
+  <div class="container">
+    <div class="row">
+      
+      <div class="col-md-4 mb-4">
+        <?php $this->slot('footer-left')->start(); ?>
+          <h5 class="fw-bold text-uppercase text-white mb-3 spacing-1">
+            <?=$this->transEsc('footer_header_search_options')?>
+          </h5>
+          <ul class="list-unstyled">
+            <li class="mb-2">
+                <a href="<?=$this->url('search-history')?>" class="text-decoration-none footer-link">
+                    <?=$this->transEsc('Search History')?>
+                </a>
+            </li>
+            <li class="mb-2">
+                <a href="<?=$this->url('search-advanced')?>" class="text-decoration-none footer-link">
+                    <?=$this->transEsc('Advanced Search')?>
+                </a>
+            </li>
+          </ul>
+        <?=$this->slot('footer-left')->end(); ?>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <?php $this->slot('footer-center')->start(); ?>
+          <h5 class="fw-bold text-uppercase text-white mb-3 spacing-1">
+            <?=$this->transEsc('footer_header_find_more')?>
+          </h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="<?=$this->url('browse-home')?>" class="text-decoration-none footer-link"><?=$this->transEsc('Browse the Catalog')?></a></li>
+            <li class="mb-2"><a href="<?=$this->url('alphabrowse-home')?>" class="text-decoration-none footer-link"><?=$this->transEsc('Browse Alphabetically')?></a></li>
+            <li class="mb-2"><a href="<?=$this->url('channels-home')?>" class="text-decoration-none footer-link"><?=$this->transEsc('channel_explore')?></a></li>
+            <li class="mb-2"><a href="<?=$this->url('search-reserves')?>" class="text-decoration-none footer-link"><?=$this->transEsc('Course Reserves')?></a></li>
+            <li class="mb-2"><a href="<?=$this->url('search-newitem')?>" class="text-decoration-none footer-link"><?=$this->transEsc('New Items')?></a></li>
+          </ul>
+        <?=$this->slot('footer-center')->end(); ?>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <?php $this->slot('footer-right')->start(); ?>
+          <h5 class="fw-bold text-uppercase text-white mb-3 spacing-1">
+            <?=$this->transEsc('footer_header_need_help')?>
+          </h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="<?=$this->url('help', ['topic' => 'search'])?>" data-lightbox class="text-decoration-none footer-link help-link"><?=$this->transEsc('Search Tips')?></a></li>
+            <li class="mb-2"><a href="<?=$this->url('content-page', ['page' => 'asklibrary']) ?>" class="text-decoration-none footer-link"><?=$this->transEsc('Ask a Librarian')?></a></li>
+            <li class="mb-2"><a href="<?=$this->url('content-page', ['page' => 'faq']) ?>" class="text-decoration-none footer-link"><?=$this->transEsc('FAQs')?></a></li>
+            <?php if ($this->cookieConsent()->isEnabled()): ?>
+              <li class="mb-2"><a href="#" data-cc="show-preferencesModal" aria-haspopup="dialog" class="text-decoration-none footer-link"><?=$this->transEsc('Cookie Settings')?></a></li>
+            <?php endif; ?>
+          </ul>
+        <?=$this->slot('footer-right')->end(); ?>
+      </div>
+    </div>
+
+    <hr class="border-secondary mt-4 mb-4 opacity-50">
+    
+    <div class="row align-items-center">
+        <div class="col-md-12 text-center text-secondary small">
+            <div class="poweredby">
+                <?=$this->layout()->poweredBy ?>
+            </div>
+            <p class="mb-0 mt-2">&copy; 2026 La Referencia. <?=$this->transEsc('footer_rights_reserved')?></p>
+        </div>
+    </div>
+  </div>
+</footer>
