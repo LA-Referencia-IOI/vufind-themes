@@ -1,75 +1,35 @@
-<h1>Welcome to LA Referencia </h1>
+<?php
+  // Configuración inicial (igual que tenías)
+  $this->headTitle($this->translate('Search Home'));
+  $this->layout()->searchbox = false; 
+  if (!isset($this->searchClassId)) {
+    $config = $this->config()->get('config');
+    $this->searchClassId = $config->Site->defaultSearchBackend ?? 'Solr';
+  }
+  $this->breadcrumbs()->disable();
+?>
 
-<p>
-  Why does this look less than beautiful? Because we expect you to change it! See the <a href="https://vufind.org/wiki/development:architecture:user_interface">User Interface Customization</a> page in the wiki for details.
-</p>
+<div class="container text-center py-5">
+    
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+            
+            <h1 class="display-6 fw-bold mb-3 font-md">
+              <?=$this->transEsc('home_hero_title')?>
+            </h1>
+            <p class="lead display-9 text-muted mb-4">
+              <?=$this->transEsc('home_hero_subtitle')?>
+            </p>
 
-<!-- <nav aria-label="Theme Config view helper demo" class="navbar navbar-dark navbar-expand-md bg-dark mb-4">
-  <div class="container-fluid">
-    <span class="navbar-text">
-      Some helpful links:
-    </span>
+            <div class="mb-2">
+                <?=$this->render('search/searchbox.phtml')?>
+                <?=$this->assetManager()->outputInlineScriptString('$("#searchForm_lookfor").focus();'); ?>
+            </div>
 
-    <ul class="nav navbar-nav me-auto">
-      <?php foreach ($this->themeConfig(['home-content', 'links']) as $label => $route): ?>
-        <?php
-          try {
-            $url = $this->url($route);
-          } catch (\Exception $e) {
-            // Skip invalid routes (e.g. caused by DevTools module being disabled)
-            continue;
-          }
-        ?>
-        <li class="nav-item">
-          <a class="nav-link" href="<?=$this->escapeHtmlAttr($url) ?>">
-            <?=$this->transEsc($label) ?>
-          </a>
-        </li>
-      <?php endforeach; ?>
-    </ul>
+            <img class="w-75" src="<?=$this->imageLink('home.svg')?>" alt="Investigación">
 
-    <ul class="nav navbar-nav">
-      <?php foreach ($this->themeConfig(['header-nav']) as $section => $links): ?>
-        <?php
-          $currentItems = [];
-          foreach ($links as $label => $route) {
-            try {
-              $url = $this->url($route);
-              $currentItems[$url] = $label;
-            } catch (\Exception $e) {
-              // Skip invalid routes (e.g. caused by DevTools module being disabled)
-              continue;
-            }
-          }
-          if (empty($currentItems)) {
-            // If all the options in the current menu got skipped, skip the menu too!
-            continue;
-          }
-        ?>
-        <li class="nav-item dropdown">
-          <a href="#" class="dropdown-toggle icon-link nav-link" data-bs-toggle="dropdown">
-            <span class="icon-link__label"><?=$this->transEsc($section)?></span>
-            <?=$this->icon('dropdown-caret', 'icon-link__icon') ?>
-          </a>
-          <ul class="dropdown-menu">
-            <?php foreach ($currentItems as $url => $label): ?>
-              <li>
-                <a class="dropdown-item" href="<?=$this->escapeHtmlAttr($url ?? '#') ?>" rel="nofollow">
-                  <?=$this->transEsc($label) ?>
-                </a>
-              </li>
-            <?php endforeach; ?>
-          </ul>
-        </li>
-      <?php endforeach; ?>
-    </ul>
-  </div>
-</nav> -->
-
-<div class="searchHomeContent">
-  <div class="search-hero" role="search">
-    <?php require(__DIR__ . '/../../../bootstrap5/templates/search/home.phtml'); ?>
-    <div class="image-credit">
+        </div>
     </div>
-  </div>
+
 </div>
+
