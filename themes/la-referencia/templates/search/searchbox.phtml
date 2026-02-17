@@ -60,16 +60,25 @@
 ?>
 <?php $tabConfig = $this->searchTabs()->getTabConfig($this->searchClassId, $this->lookfor, $this->searchIndex, $this->searchType, $hiddenFilters); ?>
 <?php if ($this->searchType == 'advanced'): ?>
-  <div class="navbar-form">
-    <?php $tabs = $this->context($this)->renderInContext('search/searchTabs', ['searchTabs' => $tabConfig['tabs'], 'showCounts' => false]); ?>
-    <?php if (!empty($tabs)): ?><?=$tabs ?><div class="tab-content clearfix"><?php endif; ?>
-      <p class="adv_search_terms"><?=$this->transEsc('Your search terms')?>: "<strong><?=$this->escapeHtml($this->lookfor)?></strong>"</p>
-      <p class="adv_search_links">
-        <a href="<?=$this->url($advSearch, [], ['query' => ['sid' => $this->searchId]])?>"><?=$this->transEsc('Edit this Advanced Search')?></a> |
-        <a href="<?=$this->url($advSearch, [], ['query' => $hiddenFilters])?>"><?=$this->transEsc('Start a new Advanced Search')?></a> |
-        <a href="<?=$this->url($searchHome, [], ['query' => $hiddenFilters])?>"><?=$this->transEsc('Start a new Basic Search')?></a>
-      </p>
-      <?=
+<div class="navbar-form">
+  <?php $tabs = $this->context($this)->renderInContext('search/searchTabs', ['searchTabs' => $tabConfig['tabs'], 'showCounts' => false]); ?>
+  <?php if (!empty($tabs)): ?>
+  <?=$tabs ?>
+  <div class="tab-content clearfix">
+    <?php endif; ?>
+    <p class="adv_search_terms"><?=$this->transEsc('Your search terms')?>:
+      "<strong><?=$this->escapeHtml($this->lookfor)?></strong>"</p>
+    <p class="adv_search_links">
+      <a
+        href="<?=$this->url($advSearch, [], ['query' => ['sid' => $this->searchId]])?>"><?=$this->transEsc('Edit this Advanced Search')?></a>
+      |
+      <a
+        href="<?=$this->url($advSearch, [], ['query' => $hiddenFilters])?>"><?=$this->transEsc('Start a new Advanced Search')?></a>
+      |
+      <a
+        href="<?=$this->url($searchHome, [], ['query' => $hiddenFilters])?>"><?=$this->transEsc('Start a new Basic Search')?></a>
+    </p>
+    <?=
         $this->context($this)->renderInContext(
             'search/filters.phtml',
             [
@@ -83,16 +92,19 @@
             ]
         );
       ?>
-    <?php if (!empty($tabs)): ?></div><?php endif; ?>
+    <?php if (!empty($tabs)): ?>
   </div>
+  <?php endif; ?>
+</div>
 <?php else: ?>
-  <div class="keyboard-box">
-    <div class="simple-keyboard"></div>
-  </div>
-  <form id="searchForm" class="searchForm navbar-form navbar-left flip" method="get" action="<?=$this->url($basicSearch)?>" name="searchForm" autocomplete="off">
-    <?= $this->context($this)->renderInContext('search/searchTabs', ['searchTabs' => $tabConfig['tabs'], 'showCounts' => $tabConfig['showCounts']]); ?>
-    <div class="searchForm-inputs">
-      <?php
+<div class="keyboard-box">
+  <div class="simple-keyboard"></div>
+</div>
+<form id="searchForm" class="searchForm navbar-form navbar-left flip" method="get"
+  action="<?=$this->url($basicSearch)?>" name="searchForm" autocomplete="off">
+  <?= $this->context($this)->renderInContext('search/searchTabs', ['searchTabs' => $tabConfig['tabs'], 'showCounts' => $tabConfig['showCounts']]); ?>
+  <div class="searchForm-inputs">
+    <?php
         // Note: we need type="text" for autocomplete role="combobox"
         $searchboxAttributes = [
           'id' => 'searchForm_lookfor',
@@ -115,48 +127,50 @@
           $searchboxAttributes['class'] .= ' with-keyboard-selection';
         }
       ?>
-      <div class="searchForm-query">
-        <input<?=$this->htmlAttributes($searchboxAttributes)?>>
+    <div class="searchForm-query">
+      <input<?=$this->htmlAttributes($searchboxAttributes)?>>
         <div id="searchForm_controls">
-          <button
-            id="searchForm-reset"
-            class="searchForm-reset hidden"
-            tabindex="-1"
-            type="button"
+          <button id="searchForm-reset" class="searchForm-reset hidden" tabindex="-1" type="button"
             title="<?=$this->transEscAttr('searchform_reset_button')?>"
-            aria-label="<?=$this->transEscAttr('searchform_reset_button')?>"
-          ><?=$this->icon('ui-reset-search');?></button>
+            aria-label="<?=$this->transEscAttr('searchform_reset_button')?>"><?=$this->icon('ui-reset-search');?></button>
           <?php if (!empty($keyboardLayouts)): ?>
-            <?php
+          <?php
             $this->assetManager()->appendScriptLink('vendor/js.cookie.js');
             $this->assetManager()->appendScriptLink('vendor/simple-keyboard/index.js');
             $this->assetManager()->appendScriptLink('vendor/simple-keyboard-layouts/index.js');
             $this->assetManager()->appendStyleLink('vendor/simple-keyboard/index.css');
             ?>
-            <div class="keyboard-selection dropdown">
-              <button class="btn btn-primary dropdown-toggle" type="button" id="keyboard-selection-button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                <?=$this->icon('keyboard') ?>
-                <?=$this->icon('dropdown-caret') ?>
-              </button>
-              <ul class="dropdown-menu" aria-labelledby="keyboard-selection-button">
-                <li>
-                  <a class="dropdown-item keyboard-selection-item" href="#" data-value="none"><?= $this->transEsc('None') ?></a>
-                </li>
-                <?php foreach ($keyboardLayouts as $keyboardLayout): ?>
-                  <li>
-                    <a class="dropdown-item keyboard-selection-item" href="#" data-value="<?= $this->escapeHtmlAttr($keyboardLayout) ?>"><?= $this->transEsc("KeyboardLayout::$keyboardLayout") ?></a>
-                  </li>
-                <?php endforeach; ?>
-              </ul>
-            </div>
+          <div class="keyboard-selection dropdown">
+            <button class="btn btn-primary dropdown-toggle" type="button" id="keyboard-selection-button"
+              data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              <?=$this->icon('keyboard') ?>
+              <?=$this->icon('dropdown-caret') ?>
+            </button>
+            <ul class="dropdown-menu" aria-labelledby="keyboard-selection-button">
+              <li>
+                <a class="dropdown-item keyboard-selection-item" href="#" data-value="none">
+                  <?= $this->transEsc('None') ?>
+                </a>
+              </li>
+              <?php foreach ($keyboardLayouts as $keyboardLayout): ?>
+              <li>
+                <a class="dropdown-item keyboard-selection-item" href="#"
+                  data-value="<?= $this->escapeHtmlAttr($keyboardLayout) ?>">
+                  <?= $this->transEsc("KeyboardLayout::$keyboardLayout") ?>
+                </a>
+              </li>
+              <?php endforeach; ?>
+            </ul>
+          </div>
           <?php endif; ?>
         </div>
-      </div>
-      <?php if ($handlerCount > 1): ?>
-        <select id="searchForm_type" class="searchForm_type form-select" name="type" data-native-menu="false" aria-label="<?=$this->transEscAttr('Search type')?>">
-          <?php $currentGroup = $insideGroup = false; ?>
-          <?php foreach ($handlers as $handler): ?>
-            <?php
+    </div>
+    <?php if ($handlerCount > 1): ?>
+    <select id="searchForm_type" class="searchForm_type form-select" name="type" data-native-menu="false"
+      aria-label="<?=$this->transEscAttr('Search type')?>">
+      <?php $currentGroup = $insideGroup = false; ?>
+      <?php foreach ($handlers as $handler): ?>
+      <?php
               if ($currentGroup !== ($handler['group'] ?? false)) {
                 $currentGroup = $handler['group'];
                 if ($insideGroup) {
@@ -170,54 +184,61 @@
                 }
               }
             ?>
-            <option value="<?=$this->escapeHtmlAttr($handler['value'])?>"<?=$handler['selected'] ? ' selected="selected"' : ''?>><?=$handler['indent'] ? '-- ' : ''?><?=$this->transEsc($handler['label'])?></option>
-          <?php endforeach; ?>
-          <?php if ($insideGroup): ?>
-            </optgroup>
-          <?php endif; ?>
-        </select>
-      <?php elseif ($handlerCount == 1): ?>
-        <input type="hidden" name="type" value="<?=$this->escapeHtmlAttr($handlers[0]['value'])?>">
+      <option value="<?=$this->escapeHtmlAttr($handler['value'])?>" <?=$handler['selected'] ? ' selected="selected"'
+        : '' ?>>
+        <?=$handler['indent'] ? '-- ' : ''?><?=$this->transEsc($handler['label'])?>
+      </option>
+      <?php endforeach; ?>
+      <?php if ($insideGroup): ?>
+      </optgroup>
       <?php endif; ?>
-      <button type="submit" class="btn btn-primary"><?=$this->icon('search') ?> <?=$this->transEsc('Find')?></button>
-      <?php if ($advSearch): ?>
-        <?php
+    </select>
+    <?php elseif ($handlerCount == 1): ?>
+    <input type="hidden" name="type" value="<?=$this->escapeHtmlAttr($handlers[0]['value'])?>">
+    <?php endif; ?>
+    <button type="submit" class="btn btn-primary"><?=$this->transEsc('Find')?></button>
+    <?php if ($advSearch): ?>
+    <?php
           $advSearchQuery = $results ? ['sid' => $results->getSearchId()] : $hiddenFilters;
           $advSearchLink = $this->url($advSearch, [], ['query' => $advSearchQuery]);
         ?>
-        <a href="<?=$advSearchLink?>" class="advanced-search-link btn btn-outline-secondary" rel="nofollow"><?=$this->transEsc('Advanced')?></a>
-      <?php endif; ?>
-      <?php if ($geoUrl = $this->geocoords()->getSearchUrl($options)) : ?>
-          <a href="<?=$geoUrl ?>" class="btn btn-link"><?=$this->transEsc('Geographic Search')?></a>
-      <?php endif; ?>
+    <a href="<?=$advSearchLink?>" class="advanced-search-link btn btn-outline-secondary"
+      rel="nofollow"><?=$this->transEsc('Advanced')?></a>
+    <?php endif; ?>
+    <?php if ($geoUrl = $this->geocoords()->getSearchUrl($options)) : ?>
+    <a href="<?=$geoUrl ?>" class="btn btn-link"><?=$this->transEsc('Geographic Search')?></a>
+    <?php endif; ?>
 
-      <?php $shards = $options->getShards(); ?>
-      <?php if ($options->showShardCheckboxes() && !empty($shards)): ?>
-        <?php
+    <?php $shards = $options->getShards(); ?>
+    <?php if ($options->showShardCheckboxes() && !empty($shards)): ?>
+    <?php
         $selectedShards = $this->selectedShards ?? $options->getDefaultSelectedShards();
         ?>
-        <br>
-        <?php foreach ($shards as $shard => $val): ?>
-          <?php $isSelected = empty($selectedShards) || in_array($shard, $selectedShards); ?>
-            <input type="checkbox" <?=$isSelected ? 'checked="checked" ' : ''?>name="shard[]" value='<?=$this->escapeHtmlAttr($shard)?>'> <?=$this->transEsc($shard)?>
-        <?php endforeach; ?>
-      <?php endif; ?>
-      <?php if (($hasDefaultsApplied ?? false) || !empty($filterDetails)): ?>
-        <?php if ($retainFilters): ?>
-          <?php foreach ($filterDetails as $current): ?>
-            <input class="applied-filter" id="<?=$this->escapeHtmlAttr($current['id'])?>" type="hidden" name="filter[]" value="<?=$this->escapeHtmlAttr($current['value'])?>">
-          <?php endforeach; ?>
-          <?php if ($hasDefaultsApplied ?? false): ?>
-            <input class="applied-filter" id="dfApplied" type="hidden" name="dfApplied" value="1">
-          <?php endif; ?>
-        <?php endif; ?>
-      <?php endif; ?>
-      <?php foreach ($hiddenFilters as $key => $filter): ?>
-        <?php foreach ($filter as $value): ?>
-          <input type="hidden" name="hiddenFilters[]" value="<?=$this->escapeHtmlAttr($key) . ':' . $this->escapeHtmlAttr('"' . $value . '"')?>">
-        <?php endforeach; ?>
-      <?php endforeach; ?>
-      <?php
+    <br>
+    <?php foreach ($shards as $shard => $val): ?>
+    <?php $isSelected = empty($selectedShards) || in_array($shard, $selectedShards); ?>
+    <input type="checkbox" <?=$isSelected ? 'checked="checked" ' : '' ?>name="shard[]"
+    value='<?=$this->escapeHtmlAttr($shard)?>'> <?=$this->transEsc($shard)?>
+    <?php endforeach; ?>
+    <?php endif; ?>
+    <?php if (($hasDefaultsApplied ?? false) || !empty($filterDetails)): ?>
+    <?php if ($retainFilters): ?>
+    <?php foreach ($filterDetails as $current): ?>
+    <input class="applied-filter" id="<?=$this->escapeHtmlAttr($current['id'])?>" type="hidden" name="filter[]"
+      value="<?=$this->escapeHtmlAttr($current['value'])?>">
+    <?php endforeach; ?>
+    <?php if ($hasDefaultsApplied ?? false): ?>
+    <input class="applied-filter" id="dfApplied" type="hidden" name="dfApplied" value="1">
+    <?php endif; ?>
+    <?php endif; ?>
+    <?php endif; ?>
+    <?php foreach ($hiddenFilters as $key => $filter): ?>
+    <?php foreach ($filter as $value): ?>
+    <input type="hidden" name="hiddenFilters[]"
+      value="<?=$this->escapeHtmlAttr($key) . ':' . $this->escapeHtmlAttr('"' . $value . '"')?>">
+    <?php endforeach; ?>
+    <?php endforeach; ?>
+    <?php
         /* Show hidden field for active search class when in combined handler mode. */
         if ($this->searchbox()->combinedHandlersActive()) {
           echo '<input type="hidden" name="activeSearchClassId" value="' . $this->escapeHtmlAttr($this->searchClassId) . '">';
@@ -234,8 +255,8 @@
           echo '<input type="hidden" name="sort" value="' . $this->escapeHtmlAttr($lastSort) . '">';
         }
       ?>
-    </div>
-    <?=$this->context($this)->renderInContext(
+  </div>
+  <?=$this->context($this)->renderInContext(
           'search/filters.phtml',
           [
             'params' => $params ?? null,
@@ -247,5 +268,5 @@
             'fromSearchMemory' => $fromSearchMemory,
           ]
       );?>
-  </form>
+</form>
 <?php endif; ?>
