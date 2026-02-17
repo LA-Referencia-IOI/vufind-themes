@@ -28,16 +28,18 @@ body {
   }
 }
 
-.template-name-results footer, .template-name-view footer {
+.template-name-results footer,
+.template-name-view footer {
   margin-top: 4rem;
 }
 
 header {
   font-size: 16px;
   color: $dark-green;
+  border-bottom: 5px solid #04bab8; // Brand Teal Border
 
   .banner {
-    padding: 0;
+    padding-block: 0.5rem;
   }
 }
 
@@ -46,21 +48,65 @@ header {
 }
 
 .nav-item {
-  font-weight: 600 !important;
+  display: flex;
+  align-items: center;
+  margin-left: 0.75rem;
 }
 
-.nav>li>a, .nav>li>button {
-  padding-top: .5rem;
-  padding-bottom: .5rem;
-  border-radius: 8px;
-  transition: all ease .3s
+.nav-link {
+  padding: 0.5rem 1.25rem !important;
+  border-radius: 50px !important;
+  color: #475569 !important;
+  font-weight: 600;
+  transition: all 0.25s ease !important;
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+
+  &:hover,
+  &:focus {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: #04bab8 !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+
+    .icon-link__icon,
+    i,
+    svg {
+      color: #04bab8 !important;
+      background: transparent !important;
+    }
+  }
+
+  // Adjustments for links that are essentially just an icon (like Login)
+  &.icon-link {
+    padding: 0.5rem !important;
+    min-width: 40px;
+    height: 40px;
+    justify-content: center;
+
+    &:hover,
+    &:focus {
+      background: transparent !important;
+    }
+  }
 }
 
-.nav>li>a:hover, .nav>li>button:hover {
-  outline: none;
-  border-radius: 8px;
-  transition: all ease .3s;
-  background-color: #04799c;
+// Ensure the language dropdown button (rendered by menu-button component) matches
+.language .dropdown-toggle {
+  @extend .nav-link;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+
+  &::after {
+    margin-left: 0.5rem;
+  }
 }
 
 #content {
@@ -81,19 +127,22 @@ header {
   max-width: 1320px;
 
 }
-.container, .footer {
+
+.container,
+.footer {
   border: none;
 }
 
 .mainbody.right {
   padding-left: 2rem;
 }
+
 .hidden-print .container {
   // margin: 0;
   padding-inline: 0;
 }
 
-.search-header > a {
+.search-header>a {
   margin-top: 6px;
   margin-right: 10px;
   text-decoration: none;
@@ -104,7 +153,7 @@ header {
 }
 
 .search-header {
-  padding: 1.9rem 0 1rem 
+  padding: 1.9rem 0 1rem
 }
 
 
@@ -112,6 +161,7 @@ header {
 .pager {
   justify-content: start;
 }
+
 .pager li>a {
   border: none;
 }
@@ -123,11 +173,15 @@ header {
 .result-body {
   padding-bottom: 1rem;
 }
-.facet, .facet-group .title {
+
+.facet,
+.facet-group .title {
   padding: .4rem;
   color: $primary;
 }
-.result, .facet-group {
+
+.result,
+.facet-group {
   background-color: #fff;
   border-radius: 8px;
   border-style: solid;
@@ -140,15 +194,18 @@ header {
 }
 
 
-.facet-group .collapse, .facet-group .title {
+.facet-group .collapse,
+.facet-group .title {
   border: none;
 }
 
-.main-link, .result .title {
+.main-link,
+.result .title {
   text-decoration: none;
 }
 
-.form-control, .form-select {
+.form-control,
+.form-select {
   border-style: solid;
   border-width: 1px;
   border-color: lab(90.952% 0 -.0000119209);
@@ -210,72 +267,128 @@ header {
   text-decoration: none;
 }
 
-// Estilos del Footer
+// Estilos del Footer Modernizado (Cards Layout)
 footer {
-    // Si quieres cambiar el color de fondo desde SCSS en lugar de inline styles:
-    // background-color: #1e293b; 
-    max-width: none;
+  background-color: #f8fafc !important; // Light mode background
+  color: #475569;
+  padding-top: 4rem;
+  padding-bottom: 3rem;
+  border-top: 1px solid #e2e8f0; // Subtle divider
+  max-width: none;
 
-    h5 {
-        letter-spacing: 1px; // Separa un poco las letras de los títulos
-        font-size: 0.9rem;   // Títulos no muy gigantes
+  .footer-card {
+    background: #ffffff;
+    border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08) !important;
+    }
+  }
+
+  h5.footer-title {
+    color: #3a5180; // Brand Primary
+    letter-spacing: 1px;
+    font-size: 1rem;
+    font-weight: 700 !important;
+    margin-bottom: 1.5rem;
+    position: relative;
+    padding-bottom: 0.75rem;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 30px;
+      height: 3px;
+      background: #04bab8; // Brand Teal accent
+      border-radius: 2px;
+    }
+  }
+
+  .footer-link {
+    color: #64748b;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 0.5rem;
+    transition: all 0.2s ease;
+    text-decoration: none !important;
+    font-weight: 500;
+
+    i,
+    svg {
+      font-size: 1rem;
+      color: #04bab8;
+      opacity: 0.8;
     }
 
-    .footer-link {
-        color: #94a3b8; // Un gris azulado claro
-        transition: all 0.3s ease;
+    &:hover {
+      color: #3a5180;
 
-        &:hover {
-            color: #ffffff; // Blanco brillante al pasar el mouse
-            padding-left: 5px; // Pequeño movimiento a la derecha
-        }
+      i,
+      svg {
+        opacity: 1;
+        transform: scale(1.1);
+      }
     }
-    
-    // Ajuste para el link de Powered By si VuFind le pone estilos raros
-    .poweredby a {
-        color: #94a3b8;
-        text-decoration: none;
-        &:hover { color: #fff; }
+  }
+
+  hr {
+    border-color: #e2e8f0 !important;
+  }
+
+  .poweredby a {
+    color: #3a5180;
+    text-decoration: none;
+    font-weight: 700;
+
+    &:hover {
+      text-decoration: underline !important;
     }
-} 
+  }
+
+  .small {
+    font-size: 0.85rem;
+    opacity: 0.8;
+  }
+}
 
 @media (max-width: 768px) {
   .hidden-print .container {
     padding-inline: 1rem;
   }
+
   .searchForm-inputs {
     display: flex;
     flex-direction: column;
     gap: .5rem;
   }
+
   .template-name-home {
     .main .container .container {
       padding-inline: 0;
     }
   }
+
   .mainbody.right {
     padding-left: 0;
   }
+
   #content {
     padding-block: 0;
     border: none;
   }
+
   .search-header {
     padding-top: 0;
   }
 }
+
 @media (min-width: 1600px) {
   .home-image {
-    width: 100%;
-  }
-  .template-name-home {
-    #content {
-      height: 70vh;
-    }
-  }
-  .template-name-view{
-    #content {
-      min-height: 70vh;
-    }
+    width: 70%;
   }
 }
