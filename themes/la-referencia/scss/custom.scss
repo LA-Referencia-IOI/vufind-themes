@@ -255,6 +255,14 @@ header {
   }
 }
 
+form .form-select:not([multiple]) {
+  height: 100%;
+}
+
+.searchForm {
+  margin-top: 2rem;
+}
+
 .searchForm .searchForm-query #searchForm-reset {
   aspect-ratio: 1;
   width: 1.7rem;
