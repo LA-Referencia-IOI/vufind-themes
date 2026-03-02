@@ -1,6 +1,7 @@
 <?php
 return [
     'extends' => 'bootstrap5',
+    'favicon' => 'favicon.ico',
 
     /**
      * The following is all custom attributes for this theme
