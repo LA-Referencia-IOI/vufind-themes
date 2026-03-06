@@ -90,13 +90,13 @@
     background: #ffffff;
     border-radius: 60px; // More rounded
     padding: 6px 8px 6px 20px;
-    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    // box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+    // transition: transform 0.3s ease, box-shadow 0.3s ease;
     border: 1px solid rgba(255, 255, 255, 0.3);
 
     &:focus-within {
-      transform: translateY(-3px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      // transform: translateY(-3px);
+      // box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
     }
   }
 
