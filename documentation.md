@@ -53,3 +53,14 @@ Durante el análisis de hoy, se identificaron rastros de modificaciones anterior
 
 ---
 
+## 5. Integración de Componentes Externos (React)
+
+### Estadísticas y Searchbox - `templates/search/home.phtml`
+- **Componente:** `lrw-searchbox.js`
+- **Descripción:** Se integró un componente basado en React para mostrar estadísticas y funcionalidades extendidas de búsqueda directamente en la página de inicio.
+- **Implementación:**
+  - Se añadió un contenedor dinámico con el ID `#lareferencia-searchbox`.
+  - Se cargó el script de integración desde la CDN de GitHub: `https://cdn.jsdelivr.net/gh/lareferencia/lareferencia-search-widget@v0.0.3-vufind/dist/lrw-searchbox.js`.
+  - El script se configuró con el atributo `defer` para no bloquear el renderizado inicial de la página.
+
+---
