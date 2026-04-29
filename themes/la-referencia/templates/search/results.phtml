@@ -30,8 +30,8 @@ $this->breadcrumbs()->add($headTitle, active: true);
 if (!$this->slot('search-controls')->isset()) {
   $this->slot('search-controls')->set(
     $this->render('search/controls/limit.phtml')
-    . ' ' . $this->render('search/controls/sort.phtml')
-    . ' ' . $this->render('search/controls/view.phtml')
+      . ' ' . $this->render('search/controls/sort.phtml')
+      . ' ' . $this->render('search/controls/view.phtml')
   );
 }
 
@@ -57,14 +57,16 @@ $this->assetManager()->appendScriptString('var multiFacetsSelection = "' . $this
 
 <div class="<?= $this->layoutClass('mainbody', (bool) $recommendations) ?>">
   <?= $searchBoxHtml ?>
-  <?php if (($recordTotal = $this->results->getResultTotal()) > 0): // only display these at very top if we have results ?>
+  <?php if (($recordTotal = $this->results->getResultTotal()) > 0): // only display these at very top if we have results 
+  ?>
     <?php foreach ($this->results->getRecommendations('top') as $index => $current): ?>
       <?= $this->recommend($current, 'top', $index) ?>
     <?php endforeach; ?>
   <?php endif; ?>
   <?= $this->flashmessages() ?>
   <div class="search-header hidden-print">
-    <?php // Data-record-total attribute is for analytics use.  Do not remove. ?>
+    <?php // Data-record-total attribute is for analytics use.  Do not remove. 
+    ?>
     <div class="search-stats" data-record-total="<?= $this->escapeHtmlAttr($recordTotal) ?>">
       <?php if ($recordTotal > 0): ?>
         <?php if ($this->results->getOptions()->getTopPaginatorStyle() === 'simple'): ?>
@@ -83,7 +85,9 @@ $this->assetManager()->appendScriptString('var multiFacetsSelection = "' . $this
     </div>
 
     <?php /* CSV export */ ?>
-
+    <a href="<?= $this->url('bulkexport-home') . '?total=' . $recordTotal . '&type=csv' ?>" data-lightbox>
+      <i class="fa fa-external-link" aria-hidden="true"></i> <?= $this->transEsc('CSV Export') ?>
+    </a>
     <?php /* End CSV export */ ?>
 
     <?php if ($recordTotal > 0): ?>
