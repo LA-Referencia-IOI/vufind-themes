@@ -27,6 +27,8 @@ if ($cover):
             $openUrl = $this->openUrl($this->driver, 'results');
             $openUrlActive = $openUrl->isActive();
             $identifierLinksHtml = $this->identifierLinker($this->driver, 'results');
+            $titleForTranslation = $this->driver->getTitle();
+            $showTitleTranslation = preg_match('/\p{Han}/u', $titleForTranslation);
             // Account for replace_other_urls setting
             $urls = $this->record($this->driver)->getLinkDetails($openUrlActive);
             ?>
@@ -35,6 +37,18 @@ if ($cover):
                     data-view="<?= isset($this->params) ? $this->params->getOptions()->getListViewOption() : 'list' ?>">
                     <?= $this->record($this->driver)->getTitleHtml() ?>
                 </a>
+                <?php $translationId = 'title-translation-' . md5($this->driver->getSourceIdentifier() . '|' . $this->driver->getUniqueID()); ?>
+                <?php if ($showTitleTranslation): ?>
+                    <button type="button" class="btn btn-link btn-sm p-0 ms-1 align-baseline inline-title-translate"
+                        data-inline-title-translate
+                        data-title="<?= $this->escapeHtmlAttr($titleForTranslation) ?>"
+                        data-translation-target="<?= $this->escapeHtmlAttr($translationId) ?>"
+                        aria-controls="<?= $this->escapeHtmlAttr($translationId) ?>"
+                        aria-label="Traduzir título para inglês"
+                        title="Traduzir título para inglês">
+                        <i class="fa fa-language" aria-hidden="true"></i>
+                    </button>
+                <?php endif; ?>
                 <?php foreach ($this->driver->tryMethod('getTitlesAltScript', [], []) as $altTitle): ?>
                     <div class="title-alt">
                         <?= $this->escapeOrCleanHtml($altTitle, 'title') ?>
@@ -42,6 +56,9 @@ if ($cover):
                 <?php endforeach; ?>
 
             </h2>
+            <?php if ($showTitleTranslation): ?>
+                <div id="<?= $this->escapeHtmlAttr($translationId) ?>" class="inline-title-translation text-muted small hidden" aria-live="polite"></div>
+            <?php endif; ?>
             <hr class="result-meta-divider">
             <div class="result-meta">
                 <span class="result-formats-inline" style="display: inline-flex; align-items: center; vertical-align: middle;">
