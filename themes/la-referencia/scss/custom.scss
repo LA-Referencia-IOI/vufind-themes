@@ -435,13 +435,6 @@ footer {
   // .icon-link {
   //   display: inline-flex;
   //   align-items: center;
-  //   justify-content: center;
-  //   // background-color: #f1f5f9;
-  //   // border-radius: 50%;
-  //   width: 36px;
-  //   height: 36px;
-  //   color: #04bab8;
-  //   text-decoration: none;
   //   transition: all 0.2s ease;
 
   //   &:hover {
@@ -453,4 +446,13 @@ footer {
   //     font-size: 1.1rem;
   //   }
   // }
+}
+
+// Combined Search Results page adjustments
+.template-dir-combined.template-name-results {
+  #searchForm_lookfor {
+    @include media-breakpoint-up(sm) {
+      min-width: 750px;
+    }
+  }
 }
