@@ -84,7 +84,7 @@ if ($cover):
                     <?= implode('<br>', array_map([$this, 'escapeHtml'], $this->driver->getSummary())); ?>
                 <?php else: ?>
                     <?php
-                    $summAuthors = $this->driver->getPrimaryAuthorsWithHighlighting();
+                    $summAuthors = $this->driver->getAllAuthors();
                     $journalTitle = $this->driver->getContainerTitle();
                     $summDate = $this->driver->getHumanReadablePublicationDates();
                     ?>
@@ -97,8 +97,7 @@ if ($cover):
                                 <a href="<?= $this->record($this->driver)->getLink('author', $this->highlight($summAuthor, null, true, false)) ?>"
                                     class="result-author">
                                     <?= $this->highlight(rtrim($summAuthor, ',')) ?>
-                                </a>
-                                <?= $i + 1 < $authorCount ? ',' : '' ?>
+                                </a><?= $i + 1 < $authorCount ? ';' : '' ?>
                             <?php endforeach; ?>
                         </span>
                     <?php elseif (!empty($journalTitle) || !empty($summDate) || (!empty($urls) && !is_string($urls))): ?>
