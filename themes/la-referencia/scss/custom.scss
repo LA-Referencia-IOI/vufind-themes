@@ -1,3 +1,23 @@
+// Sticky footer: body fills the viewport, .main grows to push the footer down
+html,
+body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main {
+  flex: 1 0 auto;
+}
+
+footer {
+  flex-shrink: 0;
+}
+
 /* Change variables to change colors and values through-out the theme */
 $image-path: "../../la-referencia/images";
 $dark-green: #137752;
@@ -152,6 +172,10 @@ header {
   padding: 0;
 }
 
+.search-controls {
+  display: flex;
+  gap: 1rem;
+}
 .search-header {
   padding: 1.9rem 0 1rem
 }
