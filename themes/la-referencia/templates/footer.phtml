@@ -1,8 +1,9 @@
-<footer class="hidden-print pt-5 pb-3">
+<footer class="hidden-print pt-3 pb-3">
   <div class="container">
+    <?php /* Las 3 tarjetas del footer comentadas; solo se mantiene el bloque poweredBy ?>
+
     <div class="row g-4">
 
-      <!-- Card 1: Search Options -->
       <div class="col-md-4">
         <div class="card border-0 shadow-sm h-100 footer-card">
           <div class="card-body p-4">
@@ -24,12 +25,11 @@
                 </a>
               </li>
             </ul>
-            <?= $this->slot('footer-left')->end(); ?>
+            <?php $this->slot('footer-left')->end(); ?>
           </div>
         </div>
       </div>
 
-      <!-- Card 2: Discovery -->
       <div class="col-md-4">
         <div class="card border-0 shadow-sm h-100 footer-card">
           <div class="card-body p-4">
@@ -69,12 +69,11 @@
                 </a>
               </li>
             </ul>
-            <?= $this->slot('footer-center')->end(); ?>
+            <?php $this->slot('footer-center')->end(); ?>
           </div>
         </div>
       </div>
 
-      <!-- Card 3: Help -->
       <div class="col-md-4">
         <div class="card border-0 shadow-sm h-100 footer-card">
           <div class="card-body p-4">
@@ -112,13 +111,15 @@
               </li>
               <?php endif; ?>
             </ul>
-            <?= $this->slot('footer-right')->end(); ?>
+            <?php $this->slot('footer-right')->end(); ?>
           </div>
         </div>
       </div>
     </div>
 
     <hr class="border-secondary mt-4 mb-4 opacity-50">
+
+    */ ?>
 
     <div class="row align-items-center">
       <div class="col-md-12 text-center text-secondary small">
