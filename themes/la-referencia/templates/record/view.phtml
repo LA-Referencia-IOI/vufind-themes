@@ -109,10 +109,57 @@
 
   <?php if ($sidebarList): ?>
     <div class="<?=$this->layoutClass('sidebar')?>" role="region" aria-label="<?=$this->translate('Related Items')?>">
-      <?php foreach ($sidebarList as $current): ?>
+    <div id="usage-stats"></div>
+  
+    <?php foreach ($sidebarList as $current): ?>
         <?=$this->related()->render($current)?>
       <?php endforeach; ?>
     </div>
   <?php endif; ?>
 </div>
 <?=$this->assetManager()->outputInlineScriptString('$(document).ready(recordDocReady);'); ?>
+
+
+
+   <script>
+   (function (window, document, scriptTag, globalVar, paramsKey, cdnUrl) {
+     window[globalVar] =
+       window[globalVar] ||
+       function () {
+         window[globalVar][paramsKey] = window[globalVar][paramsKey] || {};
+         Object.assign(window[globalVar][paramsKey], arguments[0] || {});
+       };
+
+     const scriptElement = document.createElement(scriptTag);
+     scriptElement.id = globalVar;
+     scriptElement.src = cdnUrl;
+     scriptElement.type = "module";
+     scriptElement.defer = true; 
+
+     scriptElement.onerror = function () {
+       console.error(`Failed to load script ${scriptElement.src}`);
+     };
+
+     const firstScript = document.getElementsByTagName(scriptTag)[0];
+     firstScript.parentNode.insertBefore(scriptElement, firstScript);
+   })(
+     window,
+     document,
+     "script",
+     "lrw",
+     "parameters",
+     "https://cdn.jsdelivr.net/gh/lareferencia/lrw@2.0.7/dist/lrw.js"
+   );
+   window["lrw"]({
+     widget_div_id: "usage-stats",
+
+     identifier_meta_field: "eprints.eprintid",
+     
+     scope_labels: {
+       N: "Nodo Nacional",
+       R: "Repositorio",
+     },
+     lang: "es",
+     repository_source: "SITEID::1"
+   });
+ </script>
