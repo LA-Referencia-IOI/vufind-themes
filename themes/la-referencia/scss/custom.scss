@@ -20,10 +20,10 @@ footer {
 
 /* Change variables to change colors and values through-out the theme */
 $image-path: "../../la-referencia/images";
-$dark-green: #137752;
+$dark-green: #138c72;
 /* Bootstrap variables as well */
-$primary: #3a5180;
-$secondary: #04799c;
+$primary: #f1686a;
+$secondary: #138c72;
 $navbar-dark-color: white;
 $grid-gutter-width: 20px;
 
@@ -56,7 +56,7 @@ body {
 header {
   font-size: 16px;
   color: $dark-green;
-  border-bottom: 5px solid #04bab8; // Brand Teal Border
+  border-bottom: 5px solid $primary; // Brand Primary Border
 
   .banner {
     padding-block: 0.5rem;
@@ -91,7 +91,7 @@ header {
   &:focus {
     background: transparent !important;
     background-color: transparent !important;
-    color: #04bab8 !important;
+    color: $primary !important;
     border: none !important;
     box-shadow: none !important;
     outline: none !important;
@@ -99,7 +99,7 @@ header {
     .icon-link__icon,
     i,
     svg {
-      color: #04bab8 !important;
+      color: $primary !important;
       background: transparent !important;
     }
   }
@@ -320,7 +320,7 @@ footer {
   }
 
   h5.footer-title {
-    color: #3a5180; // Brand Primary
+    color: $primary; // Brand Primary
     letter-spacing: 1px;
     font-size: 1rem;
     font-weight: 700 !important;
@@ -335,7 +335,7 @@ footer {
       bottom: 0;
       width: 30px;
       height: 3px;
-      background: #04bab8; // Brand Teal accent
+      background: $primary; // Brand Primary accent
       border-radius: 2px;
     }
   }
@@ -353,12 +353,12 @@ footer {
     i,
     svg {
       font-size: 1rem;
-      color: #04bab8;
+      color: $primary;
       opacity: 0.8;
     }
 
     &:hover {
-      color: #3a5180;
+      color: $primary;
 
       i,
       svg {
@@ -373,7 +373,7 @@ footer {
   }
 
   .poweredby a {
-    color: #3a5180;
+    color: $primary;
     text-decoration: none;
     font-weight: 700;
 
@@ -431,6 +431,26 @@ footer {
   font-weight: 600;
 }
 
+// Override Bootstrap default blue links in results/facets/record area
+.result a:not(.btn),
+.facet-group a,
+.result-body a,
+.record a:not(.btn),
+.sidebar a:not(.btn),
+.breadcrumb a,
+#content a:not(.btn) {
+  color: #3b3a3c;
+
+  &:hover {
+    color: $primary;
+  }
+}
+
+// Spans (metadata, authors, etc.) — dark neutral
+.result span:not(.badge):not(.format):not(.label) {
+  color: #3b3a3c;
+}
+
 .result-formats {
   float: none !important;
   margin-bottom: 0.5rem;
@@ -440,6 +460,7 @@ footer {
 .result-formats-inline {
   .format, .label, .badge {
     margin-bottom: 0 !important;
+    color: #ffffff !important;
   }
 }
 
@@ -478,5 +499,40 @@ footer {
     @include media-breakpoint-up(sm) {
       min-width: 750px;
     }
+  }
+}
+
+// ============================================================
+// Demo ribbon — diagonal corner ribbon, top-left
+// ============================================================
+body::before {
+  content: 'Demo';
+  position: fixed;
+  top: 42px;
+  left: -52px;
+  width: 210px;
+  text-align: center;
+  transform: rotate(-45deg);
+  background-color: $primary;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 8px 0;
+  z-index: 9999;
+  pointer-events: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+// Mobile: banda vertical en borde izquierdo a mitad de pantalla
+@media (max-width: 575.98px) {
+  body::before {
+    top: 50vh;
+    left: -60px;
+    width: 160px;
+    transform: rotate(-90deg);
+    font-size: 0.75rem;
+    padding: 6px 0;
   }
 }
