@@ -55,6 +55,7 @@ $demoUrl = 'https://la-referencia-ioi.github.io/lareferencia-semantic-demo/?lang
 
     <div class="home-hero__search">
       <?= $this->render('search/searchbox.phtml', [
+        'searchClassId' => $this->searchClassId,
         'searchboxPlaceholder' => $this->translate('home_hero_search_placeholder_semantic'),
         'searchboxQueryStyle' => 'min-width: 0; flex: 1 1 auto; width: 100%; max-width: none;',
         'searchboxInputClass' => 'home-hero__search-input',
