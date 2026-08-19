@@ -114,8 +114,25 @@ $showFilters = $filterDetails && ($results && !$fromSearchMemory || $retainFilte
         'value' => $this->lookfor,
         'aria-label' => $this->translate('search_terms'),
       ];
-      if ($placeholder = $this->searchbox()->getPlaceholderText($tabConfig['selected']['id'] ?? $this->searchClassId)) {
+      if (isset($this->searchboxPlaceholder)) {
+        $searchboxAttributes['placeholder'] = $this->searchboxPlaceholder;
+      } elseif ($placeholder = $this->searchbox()->getPlaceholderText($tabConfig['selected']['id'] ?? $this->searchClassId)) {
         $searchboxAttributes['placeholder'] = $this->translate($placeholder);
+      }
+      if (isset($this->searchboxInputClass)) {
+        $searchboxAttributes['class'] .= ' ' . $this->searchboxInputClass;
+      }
+      if (isset($this->searchboxInputStyle)) {
+        $searchboxAttributes['style'] = $this->searchboxInputStyle;
+      }
+      $searchboxQueryAttributes = [
+        'class' => 'searchForm-query',
+      ];
+      if (isset($this->searchboxQueryClass)) {
+        $searchboxQueryAttributes['class'] .= ' ' . $this->searchboxQueryClass;
+      }
+      if (isset($this->searchboxQueryStyle)) {
+        $searchboxQueryAttributes['style'] = $this->searchboxQueryStyle;
       }
       if ($this->searchbox()->autocompleteEnabled($this->searchClassId)) {
         $searchboxAttributes['class'] .= " autocomplete searcher:{$this->searchClassId}"
@@ -127,7 +144,7 @@ $showFilters = $filterDetails && ($results && !$fromSearchMemory || $retainFilte
         $searchboxAttributes['class'] .= ' with-keyboard-selection';
       }
       ?>
-      <div class="searchForm-query">
+      <div<?= $this->htmlAttributes($searchboxQueryAttributes) ?>>
         <input<?= $this->htmlAttributes($searchboxAttributes) ?>>
           <div id="searchForm_controls">
             <button id="searchForm-reset" class="searchForm-reset hidden" tabindex="-1" type="button"

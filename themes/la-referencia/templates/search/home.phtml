@@ -7,32 +7,78 @@ if (!isset($this->searchClassId)) {
   $this->searchClassId = $config->Site->defaultSearchBackend ?? 'Solr';
 }
 $this->breadcrumbs()->disable();
+
+$currentLanguage = strtolower(substr((string)($this->layout()->userLang ?? 'es'), 0, 2));
+$demoLanguages = [
+  'en' => 'en',
+  'pt' => 'pt',
+];
+$demoLanguage = $demoLanguages[$currentLanguage] ?? 'es';
+$demoUrl = 'https://la-referencia-ioi.github.io/lareferencia-semantic-demo/?lang=' . $demoLanguage;
 ?>
 
-<div class="container text-center py-5" >
+<div class="container py-5 home-hero">
 
-  <div class="row justify-content-center">
-    <div class="col-md-12 col-lg-12">
-
-      <h1 class="display-4 fw-bold mb-3 font-md mt-0">
-        <?= $this->transEsc('home_hero_title') ?>
-      </h1>
-      <p class="lead fw-bold text-muted mb-4">
-        <?= $this->transEsc('home_hero_subtitle') ?>
-      </p>
-
-      <div class="mb-2">
-        <?= $this->render('search/searchbox.phtml') ?>
-        <?= $this->assetManager()->outputInlineScriptString('$("#searchForm_lookfor").focus();'); ?>
+  <div class="home-hero__content">
+    <div class="home-hero__top">
+      <div class="home-hero__intro">
+        <p class="home-hero__beta fw-bold text-uppercase text-muted mb-0">
+          <?= $this->transEsc('home_hero_beta') ?>
+        </p>
+        <h1 class="home-hero__title display-4 fw-bold mb-0 font-md mt-0">
+          <?= $this->transEsc('home_hero_title') ?>
+        </h1>
+        <p class="home-hero__subtitle lead text-muted mb-0">
+          <?= $this->transEsc('home_hero_subtitle') ?>
+        </p>
+        <p class="home-hero__demo mb-0">
+          <a class="home-hero__demo-link" href="<?= $this->escapeHtmlAttr($demoUrl) ?>" target="_blank" rel="noopener noreferrer">
+            <?= $this->transEsc('home_hero_demo_link') ?>
+          </a>
+        </p>
       </div>
-      <div id="lareferencia-searchbox"></div>
-      <!-- <script defer
-        src="https://cdn.jsdelivr.net/gh/lareferencia/lareferencia-search-widget@v0.0.6-lrsite/dist/lrw-searchbox.js">
-        </script> -->
 
-      <!-- <img class="w-75 home-image" src="<?= $this->imageLink('home.svg') ?>" alt="Investigación"> -->
-
+      <section class="home-hero__perspectives" aria-labelledby="home-hero-perspectives-title">
+        <h2 id="home-hero-perspectives-title" class="home-hero__perspectives-title">
+          <?= $this->transEsc('home_hero_perspectives_title') ?>
+        </h2>
+        <p class="home-hero__perspectives-body">
+          <?= $this->transEsc('home_hero_perspectives_body') ?>
+        </p>
+        <div class="home-hero__perspectives-badges" aria-label="<?= $this->transEscAttr('home_hero_perspectives_aria') ?>">
+          <span class="home-hero__perspectives-badge"><?= $this->transEsc('home_hero_badge_traditional') ?></span>
+          <span class="home-hero__perspectives-badge"><?= $this->transEsc('home_hero_badge_semantic') ?></span>
+          <span class="home-hero__perspectives-badge"><?= $this->transEsc('home_hero_badge_hybrid') ?></span>
+        </div>
+      </section>
     </div>
+
+    <div class="home-hero__search">
+      <?= $this->render('search/searchbox.phtml', [
+        'searchboxPlaceholder' => $this->translate('home_hero_search_placeholder'),
+        'searchboxQueryStyle' => 'min-width: 0; flex: 1 1 auto; width: 100%; max-width: none;',
+        'searchboxInputClass' => 'home-hero__search-input',
+        'searchboxInputStyle' => 'min-width: 0; flex: 1 1 auto; width: 100%; max-width: none;',
+      ]) ?>
+      <?= $this->assetManager()->outputInlineScriptString('$("#searchForm_lookfor").focus();'); ?>
+    </div>
+    <aside class="home-hero__disclaimer" aria-label="<?= $this->transEscAttr('home_hero_disclaimer_aria') ?>">
+      <p class="home-hero__disclaimer-title">
+        <?= $this->transEsc('home_hero_disclaimer_title') ?>
+      </p>
+      <p>
+        <?= $this->transEsc('home_hero_disclaimer_body_1') ?>
+      </p>
+      <p>
+        <?= $this->transEsc('home_hero_disclaimer_body_2') ?>
+      </p>
+    </aside>
+    <div id="lareferencia-searchbox"></div>
+    <!-- <script defer
+      src="https://cdn.jsdelivr.net/gh/lareferencia/lareferencia-search-widget@v0.0.6-lrsite/dist/lrw-searchbox.js">
+      </script> -->
+
+    <!-- <img class="w-75 home-image" src="<?= $this->imageLink('home.svg') ?>" alt="Investigación"> -->
   </div>
 
 </div>
