@@ -23,54 +23,54 @@ $demoUrl = 'https://la-referencia-ioi.github.io/lareferencia-semantic-demo/?lang
     <div class="home-hero__top">
       <div class="home-hero__intro">
         <p class="home-hero__beta fw-bold text-uppercase text-muted mb-0">
-          <?= $this->transEsc('home_hero_beta') ?>
+          <?= $this->transEsc('home_hero_beta_semantic') ?>
         </p>
         <h1 class="home-hero__title display-4 fw-bold mb-0 font-md mt-0">
-          <?= $this->transEsc('home_hero_title') ?>
+          <?= $this->transEsc('home_hero_title_semantic') ?>
         </h1>
         <p class="home-hero__subtitle lead text-muted mb-0">
-          <?= $this->transEsc('home_hero_subtitle') ?>
+          <?= $this->transEsc('home_hero_subtitle_semantic') ?>
         </p>
         <p class="home-hero__demo mb-0">
           <a class="home-hero__demo-link" href="<?= $this->escapeHtmlAttr($demoUrl) ?>" target="_blank" rel="noopener noreferrer">
-            <?= $this->transEsc('home_hero_demo_link') ?>
+            <?= $this->transEsc('home_hero_demo_link_semantic') ?>
           </a>
         </p>
       </div>
 
       <section class="home-hero__perspectives" aria-labelledby="home-hero-perspectives-title">
         <h2 id="home-hero-perspectives-title" class="home-hero__perspectives-title">
-          <?= $this->transEsc('home_hero_perspectives_title') ?>
+          <?= $this->transEsc('home_hero_perspectives_title_semantic') ?>
         </h2>
         <p class="home-hero__perspectives-body">
-          <?= $this->transEsc('home_hero_perspectives_body') ?>
+          <?= $this->transEsc('home_hero_perspectives_body_semantic') ?>
         </p>
-        <div class="home-hero__perspectives-badges" aria-label="<?= $this->transEscAttr('home_hero_perspectives_aria') ?>">
-          <span class="home-hero__perspectives-badge"><?= $this->transEsc('home_hero_badge_traditional') ?></span>
-          <span class="home-hero__perspectives-badge"><?= $this->transEsc('home_hero_badge_semantic') ?></span>
-          <span class="home-hero__perspectives-badge"><?= $this->transEsc('home_hero_badge_hybrid') ?></span>
+        <div class="home-hero__perspectives-badges" aria-label="<?= $this->transEscAttr('home_hero_perspectives_aria_semantic') ?>">
+          <span class="home-hero__perspectives-badge"><?= $this->transEsc('home_hero_badge_traditional_semantic') ?></span>
+          <span class="home-hero__perspectives-badge"><?= $this->transEsc('home_hero_badge_meaning_semantic') ?></span>
+          <span class="home-hero__perspectives-badge"><?= $this->transEsc('home_hero_badge_hybrid_semantic') ?></span>
         </div>
       </section>
     </div>
 
     <div class="home-hero__search">
       <?= $this->render('search/searchbox.phtml', [
-        'searchboxPlaceholder' => $this->translate('home_hero_search_placeholder'),
+        'searchboxPlaceholder' => $this->translate('home_hero_search_placeholder_semantic'),
         'searchboxQueryStyle' => 'min-width: 0; flex: 1 1 auto; width: 100%; max-width: none;',
         'searchboxInputClass' => 'home-hero__search-input',
         'searchboxInputStyle' => 'min-width: 0; flex: 1 1 auto; width: 100%; max-width: none;',
       ]) ?>
       <?= $this->assetManager()->outputInlineScriptString('$("#searchForm_lookfor").focus();'); ?>
     </div>
-    <aside class="home-hero__disclaimer" aria-label="<?= $this->transEscAttr('home_hero_disclaimer_aria') ?>">
+    <aside class="home-hero__disclaimer" aria-label="<?= $this->transEscAttr('home_hero_disclaimer_aria_semantic') ?>">
       <p class="home-hero__disclaimer-title">
-        <?= $this->transEsc('home_hero_disclaimer_title') ?>
+        <?= $this->transEsc('home_hero_disclaimer_title_semantic') ?>
       </p>
       <p>
-        <?= $this->transEsc('home_hero_disclaimer_body_1') ?>
+        <?= $this->transEsc('home_hero_disclaimer_body_1_semantic') ?>
       </p>
       <p>
-        <?= $this->transEsc('home_hero_disclaimer_body_2') ?>
+        <?= $this->transEsc('home_hero_disclaimer_body_2_semantic') ?>
       </p>
     </aside>
     <div id="lareferencia-searchbox"></div>
