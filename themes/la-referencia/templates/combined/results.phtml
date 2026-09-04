@@ -19,6 +19,7 @@
         'filterList' => $this->params->getFilterList(true),
         'hasDefaultsApplied' => $this->params->hasDefaultsApplied(),
         'selectedShards' => $this->params->getSelectedShards(),
+        'searchboxPlaceholder' => $this->translate('home_hero_search_placeholder_semantic'),
       ]
   );
   $this->layout()->searchbox = false;
@@ -46,7 +47,39 @@
   $this->assetManager()->appendStyleLink('combined-search.css');
 ?>
 <div class="hidden-print">
-  <div class="container">
+  <div class="container combined-results-container">
+    <div class="home-hero__info-row">
+      <aside class="home-hero__info-card home-hero__info-card--glossy">
+        <p class="home-hero__info-card-title">
+          <?= $this->transEsc('home_hero_info_card_title_semantic') ?>
+        </p>
+        <p class="home-hero__perspectives-body">
+          <?= $this->transEsc('home_hero_info_card_body_semantic') ?>
+        </p>
+        <p class="home-hero__demo mb-0">
+          <a class="home-hero__demo-link" href="https://la-referencia-ioi.github.io/lareferencia-semantic-demo/?lang=es" target="_blank" rel="noopener noreferrer">
+            <?= $this->transEsc('home_hero_demo_link_semantic') ?>
+          </a>
+        </p>
+        <p class="home-hero__feedback">
+          <?= $this->transEsc('home_hero_feedback_text_semantic') ?>
+        </p>
+        <a class="btn btn-primary home-hero__feedback-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfTPZJ5T3kTQkVJ8zqHblnOeWTtAe6yHw2i84iozUfTVKL6TQ/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">
+          <?= $this->transEsc('home_hero_feedback_cta_semantic') ?>
+        </a>
+      </aside>
+      <aside class="home-hero__info-card home-hero__info-card--disclaimer" aria-label="<?= $this->transEscAttr('home_hero_disclaimer_aria_semantic') ?>">
+        <p class="home-hero__disclaimer-title">
+          <?= $this->transEsc('home_hero_disclaimer_title_semantic') ?>
+        </p>
+        <p>
+          <?= $this->transEsc('home_hero_disclaimer_body_1_semantic') ?>
+        </p>
+        <p>
+          <?= $this->transEsc('home_hero_disclaimer_body_2_semantic') ?>
+        </p>
+      </aside>
+    </div>
     <?=$searchboxContent?>
   </div>
 </div>

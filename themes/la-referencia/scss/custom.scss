@@ -496,6 +496,10 @@ footer {
 // Combined Search Results page adjustments
 .template-dir-combined.template-name-results {
   #searchForm_lookfor {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    font-size: 1.05rem;
+
     @include media-breakpoint-up(sm) {
       min-width: 750px;
     }
