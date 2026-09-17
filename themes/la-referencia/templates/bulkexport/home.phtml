@@ -75,13 +75,15 @@ echo $this->form()->openTag($form);
 		?></div>
 <?php endif; ?>
 
-<div style="margin-bottom:20px" class="form-element">
-	<?php
-	$email = $form->get('email');
-	echo $this->transEsc('E-mail');
-	echo $this->formEmail($email);
-	echo $this->formElementErrors($email);
-	?></div>
+<?php if ($this->emailRequired): ?>
+	<div style="margin-bottom:20px" class="form-element">
+		<?php
+		$email = $form->get('email');
+		echo $this->transEsc('E-mail');
+		echo $this->formEmail($email);
+		echo $this->formElementErrors($email);
+		?></div>
+<?php endif; ?>
 
 <div style="margin-bottom:20px" class="form-element">
 	<?php
