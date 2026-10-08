@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap");
+
 // Sticky footer: body fills the viewport, .main grows to push the footer down
 html,
 body {
@@ -35,7 +37,7 @@ $grid-gutter-width: 20px;
 
 /* Change specific styles below */
 body {
-  font-family: 'Titilium', sans-serif;
+  font-family: 'Titillium Web', sans-serif;
   // padding-inline: 1rem;
   font-size: 14px;
   color: #333;

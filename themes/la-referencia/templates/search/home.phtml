@@ -9,29 +9,36 @@ if (!isset($this->searchClassId)) {
 $this->breadcrumbs()->disable();
 ?>
 
-<div class="container text-center py-5" >
+<div class="container py-5">
 
-  <div class="row justify-content-center">
-    <div class="col-md-12 col-lg-12">
-
+  <div class="row align-items-center home-hero">
+    <div class="col-lg-7 text-start">
       <h1 class="display-4 fw-bold mb-3 font-md mt-0">
-        <?= $this->transEsc('home_hero_title') ?>
+        LA Referencia.<br>
+        Red Latinoamericana y de España<br>
+        de Ciencia abierta
       </h1>
-      <p class="lead fw-bold text-muted mb-4">
-        <?= $this->transEsc('home_hero_subtitle') ?>
+      <p class="lead home-hero-text mb-4">
+        LA Referencia reúne a los organismos de ciencia y tecnología de América Latina y España en una gobernanza compartida que define las prioridades estratégicas de la Ciencia Abierta en la región. A través de sus servicios —agregación de repositorios, estándares de interoperabilidad, estadísticas y capacitación— apoya las estrategias nacionales y construye un bien público regional.
       </p>
+    </div>
+    <div class="col-lg-5">
+      <div id="lareferencia-searchbox"></div>
+      <script defer
+        src="https://cdn.jsdelivr.net/gh/lareferencia/lareferencia-search-widget@v1.0.0-lrsite/dist/lrw-searchbox.js">
+      </script>
+    </div>
+  </div>
 
+  <div class="row home-search-row">
+    <div class="col-12 text-start">
+      <p class="home-search-title fw-bold mb-2">
+        Explore los resultados de investigación científica en acceso abierto
+      </p>
       <div class="mb-2">
         <?= $this->render('search/searchbox.phtml') ?>
         <?= $this->assetManager()->outputInlineScriptString('$("#searchForm_lookfor").focus();'); ?>
       </div>
-      <div id="lareferencia-searchbox"></div>
-      <script defer
-        src="https://cdn.jsdelivr.net/gh/lareferencia/lareferencia-search-widget@v1.0.0-lrsite/dist/lrw-searchbox.js">
-        </script>
-
-      <!-- <img class="w-75 home-image" src="<?= $this->imageLink('home.svg') ?>" alt="Investigación"> -->
-
     </div>
   </div>
 
