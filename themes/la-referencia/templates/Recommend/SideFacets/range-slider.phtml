@@ -9,12 +9,15 @@
   $cleanValues = array_map($sanitize, $this->facet['values'] ?? []);
   $safeBaseId = $this->escapeHtmlAttr($this->title);
   $isDateRange = $this->facet['type'] == 'date';
-  $inputType = $isDateRange ? 'number' : 'text';
+  $inputType = ($isDateRange || $this->title === 'publishDate') ? 'number' : 'text';
 ?>
 <div class="facet">
   <form class="facet-range-form" name="<?=$safeBaseId?>Filter" id="<?=$safeBaseId?>Filter" data-name="<?=$safeBaseId?>" data-filter-field="<?=$this->escapeHtmlAttr($this->facet['type'])?>range[]">
     <?=$results->getUrlQuery()->asHiddenFields(['page' => '/./', 'filter' => "/^{$this->title}:.*/"])?>
     <input type="hidden" name="<?=$this->escapeHtmlAttr($this->facet['type'])?>range[]" value="<?=$this->escapeHtmlAttr($this->title)?>">
+    <?php if ($this->title === 'publishDate'): ?>
+      <?=$this->render('Recommend/SideFacets/lr-years.phtml', ['entries' => $this->cluster['list']])?>
+    <?php endif; ?>
     <div class="date-fields">
       <?php $extraInputAttribs = ($this->facet['type'] == 'date') ? 'min="-9999" max="9999" ' : ''; ?>
       <div class="date-from">
@@ -41,6 +44,6 @@
         'rangeMax' => $options->getDateRangeSliderMaxValue($this->title),
       ])?>
     <?php endif; ?>
-    <input class="btn btn-outline-secondary" type="submit" value="<?=$this->transEscAttr('Set')?>">
+    <input class="btn btn-outline-secondary" type="submit" value="<?=$this->transEscAttr($this->title === 'publishDate' ? 'LREnrich::apply' : 'Set')?>">
   </form>
 </div>

@@ -2,6 +2,8 @@
 if (!isset($this->indexStart)) {
   $this->indexStart = 0;
 }
+// The same partial is used when VuFind refreshes the list via AJAX.
+$this->layout()->lrList = $this->results->getParams()->getSearchClassId() === 'Solr';
 $i = $this->indexStart;
 $listStart = $this->results->getStartRecord() + $i - $this->indexStart;
 $showCheckboxes = $this->searchSettings($this->results->getParams())->checkboxesEnabled();
@@ -23,3 +25,4 @@ $showCheckboxes = $this->searchSettings($this->results->getParams())->checkboxes
       ?>
     <?php endforeach; ?>
 </ol>
+<?php $this->layout()->lrList = false; ?>

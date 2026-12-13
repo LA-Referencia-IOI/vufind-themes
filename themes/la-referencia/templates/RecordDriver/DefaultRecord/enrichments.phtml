@@ -1,0 +1,106 @@
+<?php
+  $facets = $this->config()->get('facets');
+  $settings = $facets->LRRecord ?? null;
+  $publish = $settings->show_field ?? isset($facets->Results->prd_ford_field_str_mv);
+  $data = $this->driver->getLrEnrichments(filter_var($publish, FILTER_VALIDATE_BOOLEAN));
+  if (!$data) {
+      return;
+  }
+  $limits = $this->driver::lrThresholds($settings->medium_min ?? null, $settings->high_above ?? null);
+  $link = function ($field, $code) {
+      $filter = $field . ':"' . addcslashes($code, '"\\') . '"';
+      return $this->escapeHtmlAttr($this->url('search-results') . '?' . http_build_query(['filter' => [$filter]]));
+  };
+  $tr = fn ($key) => $this->transEsc('LREnrich::' . $key, [], $key);
+  $english = str_starts_with($this->layout()->userLang ?? 'es', 'en');
+  $percent = static function ($value) use ($english) {
+      $text = rtrim(rtrim(number_format($value * 100, 8, '.', ''), '0'), '.');
+      return $english ? $text . '%' : str_replace('.', ',', $text) . ' %';
+  };
+  $about = $this->escapeHtmlAttr($this->url('content-page', ['page' => 'ford']));
+  $ranges = [
+      'high' => $tr('above') . ' ' . $percent($limits[1]),
+      'medium' => $percent($limits[0]) . ' – ' . $percent($limits[1]),
+      'low' => $tr('below') . ' ' . $percent($limits[0]),
+  ];
+?>
+<section class="lr-enriched" aria-labelledby="lr-enriched-title">
+  <h2 id="lr-enriched-title">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3l10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>
+    <?=$tr('enriched')?>
+  </h2>
+  <dl>
+    <?php foreach (['area', 'field'] as $kind): ?>
+      <?php
+        if (!isset($data[$kind])) {
+            continue;
+        }
+        $code = $data[$kind]['code'];
+        $score = $data[$kind]['scores']['prob'] ?? null;
+        $level = $this->driver::lrLevel($score, $limits);
+      ?>
+      <div class="lr-line">
+        <dt><?=$tr($kind === 'area' ? 'area' : 'discipline')?></dt>
+        <dd class="lr-between">
+          <div>
+            <a class="lr-value" href="<?=$link('prd_ford_' . $kind . '_str_mv', $code)?>"><?=$tr($code)?></a>
+            <?php if ($kind === 'field'): ?>
+              <span class="lr-note"> · <?=$this->escapeHtml($code)?></span>
+            <?php endif; ?>
+            <?php if ($kind === 'area' || !isset($data['area'])): ?>
+              <div><a class="lr-more" href="<?=$about?>"><?=$tr('area_model')?> <span aria-hidden="true">›</span></a></div>
+            <?php else: ?>
+              <div class="lr-note"><?=$tr('independent')?></div>
+            <?php endif; ?>
+          </div>
+          <?php if ($level): ?>
+            <button type="button" class="lr-score lr-<?=$level?>" aria-haspopup="dialog" aria-controls="lr-<?=$kind?>" data-lr-dialog>
+              <span class="visually-hidden"><?=$tr($kind . '_confidence')?> · </span>
+              <?=$tr($level)?> <strong><?=$percent($score)?></strong> <span aria-hidden="true">ⓘ</span>
+            </button>
+            <dialog id="lr-<?=$kind?>" aria-labelledby="lr-<?=$kind?>-title">
+              <form method="dialog"><button class="btn-close" aria-label="<?=$tr('close')?>"></button></form>
+              <h3 id="lr-<?=$kind?>-title"><?=$tr($kind . '_confidence')?></h3>
+              <p><?=$tr($code)?> · <strong><?=$percent($score)?></strong></p>
+              <?php foreach ($ranges as $name => $range): ?>
+                <div class="lr-range lr-<?=$name?><?=$level === $name ? ' lr-selected' : ''?>">
+                  <span><?=$tr($name)?></span><span><?=$range?></span>
+                </div>
+              <?php endforeach; ?>
+              <p><?=$tr('confidence_note')?></p>
+              <a href="<?=$about?>"><?=$tr('about')?></a>
+            </dialog>
+          <?php endif; ?>
+        </dd>
+      </div>
+    <?php endforeach; ?>
+    <?php if (isset($data['license_l1']) || isset($data['license_l2'])): ?>
+      <div class="lr-line"><dt><?=$tr('license_found')?></dt>
+        <dd>
+          <?php foreach ($data['license_l2'] ?? [] as $license): ?>
+            <?php
+              if (in_array($license, $data['license_l1'] ?? [], true)) {
+                  continue;
+              }
+              $cc = preg_match('/^CC_(BY(?:_NC)?(?:_ND|_SA)?)_4\.0(?:_INTERNATIONAL)?$/D', $license, $match);
+            ?>
+            <div class="lr-between">
+              <a class="lr-value" href="<?=$link('enr_license_l2_str_mv', $license)?>"><?=$tr($license)?></a>
+              <?php if ($cc): ?>
+                <a class="lr-more" href="https://creativecommons.org/licenses/<?=strtolower(str_replace('_', '-', $match[1]))?>/4.0/"><?=$tr('license_link')?> ↗</a>
+              <?php endif; ?>
+            </div>
+          <?php endforeach; ?>
+          <?php foreach ($data['license_l1'] ?? [] as $family): ?>
+            <div><a class="lr-more" href="<?=$link('enr_license_l1_str_mv', $family)?>"><?=$tr($family)?></a></div>
+          <?php endforeach; ?>
+        </dd>
+      </div>
+    <?php endif; ?>
+    <?php foreach (['jurisdiction', 'copyright'] as $key): ?>
+      <?php if (isset($data[$key])): ?>
+        <div class="lr-line"><dt><?=$tr($key)?></dt><dd><?=implode(' · ', array_map($tr, $data[$key]))?></dd></div>
+      <?php endif; ?>
+    <?php endforeach; ?>
+  </dl>
+</section>

@@ -1,5 +1,11 @@
 <?php
   $this->metadata()->generateMetatags($this->driver);
+  if (method_exists($this->driver, 'getLrBibliography')) {
+      echo $this->render('RecordDriver/DefaultRecord/bibliography.phtml', [
+          'driver' => $this->driver, 'controls' => $this->extraControls ?? [],
+      ]);
+      return;
+  }
 ?>
 <div class="media" <?=$this->schemaOrg()->getAttributes(['vocab' => 'http://schema.org/', 'resource' => '#record',
   'typeof' => $this->schemaOrg()->getRecordTypes($this->driver)])?>>
@@ -102,5 +108,9 @@
       );
     ?>
       <?php /* End Main Details */ ?>
+      <?php /* End Main Details */ ?>
+      <?php if (is_callable([$this->driver, 'getLrEnrichments']) && method_exists($this->driver, 'getLrEnrichments')): ?>
+        <?=$this->render('RecordDriver/DefaultRecord/enrichments.phtml', ['driver' => $this->driver])?>
+      <?php endif; ?>
   </div>
 </div>

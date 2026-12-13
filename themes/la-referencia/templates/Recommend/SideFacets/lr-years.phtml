@@ -1,0 +1,39 @@
+<?php
+  // Use the entire result set, never just the current page. Skip truncated distributions.
+  $years = [];
+  $settings = $this->config()->get('facets')->Results_Settings;
+  $limit = (int)($settings->facet_limit_by_field->publishDate ?? $settings->facet_limit ?? 30);
+  if ($limit > 0 && count($this->entries) >= $limit) {
+      return;
+  }
+  foreach ($this->entries as $entry) {
+      if (preg_match('/^[1-9][0-9]{3}$/D', (string)$entry['value'])) {
+          $years[(int)$entry['value']] = (int)$entry['count'];
+      }
+  }
+  if (!$years || max($years) < 1) {
+      return;
+  }
+  $start = min(array_keys($years));
+  $end = max(array_keys($years));
+  $step = (int)ceil(($end - $start + 1) / 30);
+  $bins = [];
+  for ($y = $start; $y <= $end; $y += $step) {
+      $bins[$y] = 0;
+  }
+  foreach ($years as $year => $count) {
+      $bins[$start + intdiv($year - $start, $step) * $step] += $count;
+  }
+?>
+<div class="lr-chart">
+  <?php foreach ($bins as $from => $count): ?>
+    <?php
+      $to = min($end, $from + $step - 1);
+      $label = ($from === $to ? $from : "{$from}–{$to}") . ' · ' . $count;
+    ?>
+    <button type="button" title="<?=$label?>" aria-label="<?=$label?>" data-from="<?=$from?>" data-to="<?=$to?>" <?=$count ? '' : 'disabled'?>>
+      <svg width="100%" height="40" aria-hidden="true"><rect y="<?=40 - round(40 * $count / max($bins))?>" width="100%" height="40" rx="1" fill="currentColor"/></svg>
+    </button>
+  <?php endforeach; ?>
+</div>
+<div class="lr-axis"><span><?=$start?></span><span><?=$end?></span></div>

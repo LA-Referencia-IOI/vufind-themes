@@ -1,0 +1,123 @@
+<?php
+  $driver = $this->driver;
+  $bib = $driver->getLrBibliography();
+  $tr = fn ($key) => $this->transEsc('LREnrich::' . $key);
+  $url = fn ($route, $query) => $this->escapeHtmlAttr($this->url($route) . '?' . http_build_query($query));
+  $escape = fn ($text) => $this->escapeHtml($text);
+?>
+<div class="lr-bib" <?=$this->schemaOrg()->getAttributes(['vocab' => 'http://schema.org/', 'resource' => '#record', 'typeof' => $this->schemaOrg()->getRecordTypes($driver)])?>>
+  <h1 property="name"><?=$this->escapeOrCleanHtml($driver->getTitle(), 'title', renderingContext: 'heading')?></h1>
+  <?php if ($driver->getExtraDetail('cached_record') && !$this->translationEmpty('cached_record_warning')): ?>
+    <div class="alert alert-warning"><?=$this->transEsc('cached_record_warning')?></div>
+  <?php endif; ?>
+  <?=$this->record($driver)->getLabelList()?>
+  <?php foreach ($driver->tryMethod('getFullTitlesAltScript', [], []) as $alt): ?>
+    <div class="title-alt"><?=$escape($alt)?></div>
+  <?php endforeach; ?>
+  <?=$this->controls['actionControls'] ?? ''?>
+  <?=$this->controls['availabilityInfo'] ?? ''?>
+  <?php if ($this->userlist()->getMode() !== 'disabled'): ?>
+    <div class="savedLists"><strong><?=$this->transEsc('Saved in')?>:</strong></div>
+  <?php endif; ?>
+  <?php if ($bib['authors']): ?>
+    <dl><div class="lr-line lr-authors">
+      <dt><?=$tr(count($bib['authors']) === 1 ? 'author' : 'authors')?></dt>
+      <dd>
+        <?php foreach ($bib['authors'] as $name): ?>
+          <a href="<?=$url('author-home', ['author' => $name])?>"><?=$escape($name)?></a>
+        <?php endforeach; ?>
+      </dd>
+    </div></dl>
+  <?php endif; ?>
+  <dl class="lr-pub">
+    <?php foreach (['format', 'year', 'language'] as $key): ?>
+      <?php if ($bib[$key]): ?>
+        <div class="lr-line">
+          <dt><?=$tr($key)?></dt>
+          <dd><?=implode(' · ', array_map(fn ($value) => match ($key) {
+              'language' => $this->transEsc('ISO639-3::' . $value, [], $value),
+              'format' => $this->transEsc($value),
+              default => $escape($value),
+          }, $bib[$key]))?></dd>
+        </div>
+      <?php endif; ?>
+    <?php endforeach; ?>
+  </dl>
+  <dl>
+    <?php if ($bib['institution']): ?>
+      <div class="lr-line"><dt><?=$tr('institution')?></dt><dd><?=implode(' · ', array_map($escape, $bib['institution']))?></dd></div>
+    <?php endif; ?>
+    <?php if ($bib['repository'] || $bib['country']): ?>
+      <div class="lr-line"><dt><?=$bib['repository'] ? $tr('repository') : $this->transEsc('Country')?></dt>
+        <dd>
+          <?php foreach ($bib['repository'] as $repo): ?>
+            <a href="<?=$url('search-results', ['filter' => ['reponame_str:"' . addcslashes($repo, chr(34) . chr(92)) . '"']])?>"><?=$escape($repo)?></a>
+          <?php endforeach; ?>
+          <?=$bib['repository'] && $bib['country'] ? ' · ' : ''?><?=$escape($bib['country'])?>
+        </dd>
+      </div>
+    <?php endif; ?>
+    <?php if ($bib['status']): ?>
+      <div class="lr-line"><dt><?=$tr('status')?></dt><dd><?=$escape($bib['status'])?></dd></div>
+    <?php endif; ?>
+    <?php if ($bib['access'] || $bib['links']): ?>
+      <div class="lr-line"><dt><?=$tr('access')?></dt>
+        <dd class="lr-between">
+          <span class="<?=in_array('openAccess', $bib['access'], true) ? 'lr-open' : ''?>">
+            <?=implode(' · ', array_map(fn ($level) => $this->transEsc($level), $bib['access']))?>
+          </span>
+          <div class="lr-links">
+            <?php foreach (array_values($bib['links']) as $n => $href): ?>
+              <a class="<?=$n === 0 ? 'lr-visit' : ''?>" href="<?=$this->escapeHtmlAttr($href)?>" target="_blank" rel="noopener">
+                <?=$n === 0 ? $tr('visit') : $escape($href)?> <?=$this->icon('external-link')?>
+              </a>
+            <?php endforeach; ?>
+          </div>
+        </dd>
+      </div>
+    <?php endif; ?>
+    <?php if ($bib['ids']): ?>
+      <div class="lr-line"><dt><?=$tr('identifiers')?></dt>
+        <dd>
+          <?php foreach ($bib['ids'] as $type => $values): ?>
+            <?php foreach ($values as $value => $href): ?>
+              <div class="lr-id">
+                <span><?=$escape($type)?></span>
+                <?php if ($href): ?>
+                  <a href="<?=$this->escapeHtmlAttr($href)?>"><?=$escape((string)$value)?></a>
+                <?php else: ?>
+                  <span><?=$escape((string)$value)?></span>
+                <?php endif; ?>
+                <button type="button" class="lr-copy" data-lr-copy="<?=$this->escapeHtmlAttr((string)$value)?>" aria-label="<?=$tr('copy')?> <?=$escape($type)?>">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 8h12v13H8zM15 5V3H3v13h2"/></svg>
+                </button>
+              </div>
+            <?php endforeach; ?>
+          <?php endforeach; ?>
+        </dd>
+      </div>
+    <?php endif; ?>
+    <?php if ($bib['summary'] !== ''): ?>
+      <div class="lr-line"><dt><?=$tr('summary')?></dt>
+        <dd>
+          <p id="lr-abstract"><?=$escape($bib['summary'])?></p>
+          <button type="button" hidden aria-controls="lr-abstract" data-lr-expand data-less="<?=$tr('less')?>"><?=$tr('read_more')?></button>
+        </dd>
+      </div>
+    <?php endif; ?>
+    <?php if ($bib['keywords']): ?>
+      <div class="lr-line"><dt><?=$tr('keywords')?></dt>
+        <dd class="lr-terms">
+          <?php foreach ($bib['keywords'] as $term): ?>
+            <a href="<?=$url('search-results', ['type' => 'Subject', 'lookfor' => $term])?>"><?=$escape($term)?></a>
+          <?php endforeach; ?>
+          <?php if (count($bib['keywords']) > 6): ?>
+            <button type="button" hidden data-lr-expand data-less="<?=$tr('less')?>"><?=$tr('more')?> (+<?=count($bib['keywords']) - 6?>)</button>
+          <?php endif; ?>
+        </dd>
+      </div>
+    <?php endif; ?>
+  </dl>
+  <span class="lr-notice" role="status" data-copied="<?=$tr('copied')?>"></span>
+</div>
+<?=$this->render('RecordDriver/DefaultRecord/enrichments.phtml', ['driver' => $driver])?>
