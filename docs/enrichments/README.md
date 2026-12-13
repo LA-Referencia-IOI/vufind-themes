@@ -8,7 +8,7 @@ The change is confined to `module/LAReferencia/src/LAReferencia/RecordDriver/LAR
 
 | Entry point | Responsibility |
 |---|---|
-| `getLrBibliography()` | Collect and deduplicate bibliographic values, authors, identifiers, links, subjects and the first usable summary. Common deposit and committee prefixes are skipped heuristically. |
+| `getLrBibliography()` | Collect and deduplicate bibliographic values, authors, identifiers, links, subjects and all usable description paragraphs. Common deposit and committee prefixes are skipped heuristically. |
 | `getLrEnrichments($publishField)` | Separate the independent area and field predictions from license and jurisdiction values. Only expose the field when enabled. |
 | `lrThresholds($medium, $high)` | Validate the two cutoffs as a pair and supply defaults when invalid. |
 | `lrLevel($score, $thresholds)` | Return high, medium, low or no indicator. Zero is a valid score. |
@@ -106,3 +106,9 @@ No schema change or reindex is needed when these values are already available. I
 2. Build in staging from Git. Verify all four asset URLs return their expected content. Refresh the target instance's configuration and translation caches using the existing release process. Account for PHP opcode caching and static asset caching. Avoid flushing shared services.
 3. Run acceptance checks. Compare the effective deployment against the tracked build and reconcile any previous manual changes before replacing them.
 4. To roll back, restore the previous matched application and theme builds, catalogs and configuration together. Refresh the same scoped caches and verify search, a record and its sidebar. Revert merged commits using the team's review process if the source change must also be withdrawn.
+
+## Multiple descriptions
+
+Deploy the updated harvester crosswalk in `config/mdfcrosswalks/xoai2vufind5.xsl` and reindex existing records from XOAI to recover descriptions previously omitted. The LR profile inherits this change. Solr still stores one `description` string. The crosswalk removes empty and duplicate values, provenance and common deposit notes, then joins descriptions longest first with one blank line between them. Length does not imply language preference.
+
+The driver preserves paragraph order and falls back to `summary` only if no usable description remains. The theme preserves line breaks in the record, Description tab and bibliographic results. To verify, expand a bilingual abstract with a longer second source value and check that it appears first, followed by a blank line and the shorter text.

@@ -47,7 +47,7 @@
 .lr-id span:first-child{color:#52647a;font-size:13px;font-weight:600}
 .lr-sheet .lr-copy{min-height:31px}
 .lr-notice:not(:empty){position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#172e50;color:white;padding:8px 18px;border-radius:6px;z-index:1100}
-#lr-abstract{line-height:1.64;max-width:76ch;color:#293d53}
+#lr-abstract{white-space:pre-line;line-height:1.64;max-width:76ch;color:#293d53}
 #lr-abstract.lr-short{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .lr-terms{display:flex;flex-wrap:wrap;gap:6px}
 .lr-terms a,.lr-sheet button[data-lr-expand]{font-size:14px;padding:3px 9px;border-radius:4px}
@@ -103,3 +103,6 @@
   #lr-abstract.lr-short,.lr-terms.lr-short a:nth-of-type(n+7){display:block;overflow:visible}
   .lr-enriched{break-inside:avoid}
 }
+
+/* Preserve paragraph breaks in the standard Description tab too. */
+.description-tab td { white-space: pre-line; }

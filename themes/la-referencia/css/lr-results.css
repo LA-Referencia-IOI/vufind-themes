@@ -100,7 +100,7 @@
 .lr-results .lr-row a:hover,.lr-results .lr-expand:hover {text-decoration:underline}
 .lr-origin {color:var(--lr-muted);font-size:13px;margin-top:3px}
 .lr-excerpt {margin-top:8px}
-.lr-excerpt p {margin:0;color:#40566c;font-size:14px;line-height:1.5}
+.lr-excerpt p {white-space:pre-line;margin:0;color:#40566c;font-size:14px;line-height:1.5}
 .lr-expand {display:none;background:none;border:0;color:var(--lr-blue);font-size:13px;font-weight:550;padding:2px 0}
 .lr-ready .lr-expand {display:inline-block}
 .lr-ready .lr-names:not(.lr-expanded) a:nth-of-type(n+4), .lr-short-label {display:none}
