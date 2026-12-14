@@ -30,6 +30,22 @@ $navbar-dark-color: white;
 $grid-gutter-width: 20px;
 
 @import "bootstrap";
+
+@font-face {
+  font-family: "Font Awesome 7 Free";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/webfonts/fa-regular-400.woff2");
+}
+
+@font-face {
+  font-family: "Font Awesome 7 Free";
+  font-style: normal;
+  font-weight: 900;
+  font-display: block;
+  src: url("https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/webfonts/fa-solid-900.woff2");
+}
 /* Include bootstrap theme's scss base */
 
 /* You can organize these styles in separate files and @import them */
