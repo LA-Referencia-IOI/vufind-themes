@@ -47,6 +47,11 @@ $this->render(
     'jsResults' => $options->loadResultsWithJsEnabled(),
   ]
 );
+$lrList = $this->params->getSearchClassId() === 'Solr' && $this->params->getView() === 'list';
+if ($lrList) {
+    $this->assetManager()->appendStyleLink('lr-results.css');
+    $this->assetManager()->appendScriptLink('lr-results.js');
+}
 $recommendations = $this->results->getRecommendations('side');
 $this->assetManager()->appendScriptString('var multiFacetsSelection = "' . $this->multiFacetsSelection . '";');
 ?>
@@ -55,7 +60,7 @@ $this->assetManager()->appendScriptString('var multiFacetsSelection = "' . $this
   <?= $this->escapeHtml($headTitle) ?>
 </h1>
 
-<div class="<?= $this->layoutClass('mainbody', (bool) $recommendations) ?>">
+<div class="<?= $this->layoutClass('mainbody', (bool) $recommendations) ?><?=$lrList ? ' lr-results' : ''?>">
   <?= $searchBoxHtml ?>
   <?php if (($recordTotal = $this->results->getResultTotal()) > 0): // only display these at very top if we have results 
   ?>
@@ -93,6 +98,16 @@ $this->assetManager()->appendScriptString('var multiFacetsSelection = "' . $this
     <?php if ($recordTotal > 0): ?>
       <div class="search-controls">
         <?= $this->slot('search-controls') ?>
+        <?php if ($lrList): ?>
+          <div class="lr-modes" role="group" aria-label="<?=$this->transEscAttr('LREnrich::views')?>" hidden>
+            <?php foreach (['bibliographic', 'compact'] as $mode): ?>
+              <button type="button" data-lr-mode="<?=$mode?>" aria-pressed="<?=$mode === 'bibliographic' ? 'true' : 'false'?>">
+                <i class="fa <?=$mode === 'compact' ? 'fa-list' : 'fa-list-alt'?>" aria-hidden="true"></i>
+                <?=$this->transEsc('LREnrich::' . $mode)?>
+              </button>
+            <?php endforeach; ?>
+          </div>
+        <?php endif; ?>
       </div>
     <?php endif; ?>
   </div>

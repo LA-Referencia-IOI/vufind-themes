@@ -1,0 +1,68 @@
+<?php
+  $driver = $this->driver;
+  $bib = $driver->getLrBibliography();
+  $enriched = $driver->getLrEnrichments();
+  $tr = fn ($key) => $this->transEsc('LREnrich::' . $key, [], $key);
+  $params = $this->results->getParams();
+  $sources = array_unique(array_filter([...$bib['institution'], ...$bib['repository'], $bib['country']]));
+  $links = array_values(array_filter($this->urls, static fn ($link) =>
+      preg_match('~^https?://~i', $link['url']) && filter_var($link['url'], FILTER_VALIDATE_URL)));
+?>
+<div class="lr-row">
+  <div class="lr-kind">
+    <i class="fa fa-file-text-o" aria-hidden="true"></i>
+    <?=implode(' · ', array_map(fn ($type) => $this->transEsc($type), $bib['format']))?>
+    <?php if ($bib['year']): ?><span><?=$this->escapeHtml($bib['year'][0])?></span><?php endif; ?>
+    <?=$this->record($driver)->getLabelList()?>
+  </div>
+  <h2>
+    <a class="title getFull" href="<?=$this->escapeHtmlAttr($this->recordLinker->getUrl($driver))?>"
+       data-view="<?=$this->escapeHtmlAttr($params->getOptions()->getListViewOption())?>"><?=$this->record($driver)->getTitleHtml()?></a>
+  </h2>
+  <?php foreach ($driver->tryMethod('getTitlesAltScript', [], []) as $alt): ?>
+    <div class="title-alt"><?=$this->escapeOrCleanHtml($alt, 'title')?></div>
+  <?php endforeach; ?>
+  <div class="lr-names">
+    <?php foreach ($bib['authors'] as $i => $name): ?>
+      <a href="<?=$this->record($driver)->getLink('author', $this->highlight($name, null, true, false))?>"><?=$this->highlight(rtrim($name, ','))?></a>
+    <?php endforeach; ?>
+    <?php if (count($bib['authors']) > 3): ?>
+      <button type="button" class="lr-expand" data-less="<?=$tr('less')?>" aria-expanded="false">+<?=count($bib['authors']) - 3?> <?=$tr(count($bib['authors']) === 4 ? 'author' : 'authors')?></button>
+    <?php endif; ?>
+  </div>
+  <?php if ($journal = $driver->getContainerTitle()): ?>
+    <a href="<?=$this->record($driver)->getLink('journaltitle', $journal)?>"><?=$this->highlight($journal)?></a>
+  <?php endif; ?>
+  <div class="lr-origin"><?=$this->escapeHtml(implode(' · ', $sources))?></div>
+  <?php if ($bib['summary']): ?>
+    <div class="lr-excerpt">
+      <p><?=$this->escapeHtml($bib['summary'])?></p>
+      <button type="button" class="lr-expand" data-less="<?=$tr('less')?>" aria-expanded="false">
+        <span class="lr-long-label"><?=$tr('read_more')?></span><span class="lr-short-label"><?=$tr('see_summary')?></span>
+      </button>
+    </div>
+  <?php endif; ?>
+  <div class="lr-meta">
+    <?php foreach ($bib['access'] as $access): ?>
+      <span><?php if ($access === 'openAccess'): ?><i class="fa fa-unlock-alt" aria-hidden="true"></i><?php endif; ?> <?=$this->transEsc($access)?></span>
+    <?php endforeach; ?>
+    <?php foreach ($enriched['license_l2'] ?? $enriched['license_l1'] ?? [] as $license): ?>
+      <span class="lr-code"><?=explode(' · ', $tr($license), 2)[0]?></span>
+    <?php endforeach; ?>
+    <?php if (isset($enriched['area'])): ?>
+      <?php
+        $field = 'prd_ford_area_str_mv';
+        $code = $enriched['area']['code'];
+        $selected = $params->hasFilter("$field:$code") || $params->hasFilter("~$field:$code");
+        $areaLink = $selected ? null : $this->results->getUrlQuery()->addFacet($field, $code, $params->getFacetOperator($field));
+      ?>
+      <a class="lr-prediction" <?php if ($areaLink): ?>href="<?=$areaLink?>"<?php endif; ?>><i class="fa fa-clone" aria-hidden="true"></i>
+        <strong><?=$tr('predicted')?></strong> · <?=$tr($code)?></a>
+    <?php endif; ?>
+    <?php foreach ($links as $i => $link): ?>
+      <a class="fulltext" target="_blank" rel="noopener" href="<?=$this->escapeHtmlAttr($this->proxyUrl($link['url']))?>">
+        <?=$i ? $this->escapeHtml(parse_url($link['url'], PHP_URL_HOST)) : $tr('visit')?> <?=$this->icon('external-link')?>
+      </a>
+    <?php endforeach; ?>
+  </div>
+</div>

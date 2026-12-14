@@ -1,0 +1,9 @@
+<?php $this->headTitle($this->translate('LREnrich::about')); ?>
+<article class="col-lg-8 mx-auto my-4">
+  <h1><?=$this->transEsc('LREnrich::about')?></h1>
+  <p><?=$this->transEsc('LREnrich::intro')?></p>
+  <?php foreach (['method', 'evaluation', 'limits'] as $section): ?>
+    <h2 class="h4 mt-4"><?=$this->transEsc('LREnrich::' . $section)?></h2>
+    <p><?=$this->transEsc('LREnrich::' . $section . '_text')?></p>
+  <?php endforeach; ?>
+</article>

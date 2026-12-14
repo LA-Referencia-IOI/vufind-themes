@@ -44,7 +44,10 @@
   </div>
 </div>
 
-<?=$this->record($this->driver)->getToolbar()?>
+<?php $lrRecord = method_exists($this->driver, 'getLrBibliography'); ?>
+<?php if (!$lrRecord): ?>
+  <?=$this->record($this->driver)->getToolbar()?>
+<?php endif; ?>
 
 <div class="record source<?=$this->escapeHtmlAttr($this->driver->getSourceIdentifier())?>">
   <?php $sidebarList = $this->related()->getList($this->driver); ?>
@@ -52,7 +55,25 @@
     <input type="hidden" value="<?=$this->escapeHtmlAttr($this->driver->getUniqueId())?>" class="hiddenId">
     <input type="hidden" value="<?=$this->escapeHtmlAttr($this->driver->getSourceIdentifier())?>" class="hiddenSource">
     <?=$this->flashmessages()?>
+    <?php if ($lrRecord): ?>
+      <?php
+        $this->assetManager()->appendStyleLink('lr-record.css');
+        $this->assetManager()->appendScriptLink('lr-record.js');
+      ?>
+      <article class="lr-sheet">
+        <div class="lr-bar">
+          <span><?=$this->transEsc('LREnrich::record_title')?></span>
+          <?=$this->record($this->driver)->getToolbar()?>
+        </div>
+    <?php endif; ?>
     <?=$this->record($this->driver)->getCoreMetadata()?>
+    <?php if ($lrRecord): ?>
+      <details class="lr-technical">
+        <summary><?=$this->transEsc('LREnrich::technical')?></summary>
+        <p><?=$this->transEsc('LREnrich::record_id')?> · <?=$this->escapeHtml($this->driver->getUniqueID())?></p>
+      </details>
+      </article>
+    <?php endif; ?>
 
     <?php if (count($this->tabs) > 0): ?>
       <a id="tabnav"></a>

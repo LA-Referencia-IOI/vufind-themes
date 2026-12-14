@@ -80,3 +80,8 @@ If you modify and run this software as part of a network-accessible service, you
 
 See the `LICENSE` file for the full license text.
 
+
+
+## LA Referencia search and bibliographic records
+
+See the [integration guide](docs/enrichments/README.md) for the application dependency, asset installation, facet configuration, FORD data contract and release procedure. The [acceptance plan](docs/enrichments/ACCEPTANCE.md) includes test commands and screenshots.

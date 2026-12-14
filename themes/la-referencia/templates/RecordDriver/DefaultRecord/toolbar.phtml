@@ -39,14 +39,12 @@ endif; ?>
     <?php
 endif; ?>
 
-    <!-- <li>
-      <a class="print-record toolbar-btn icon-link" href="<?= $this->url()->addQueryParameters(['print' => true])?>" rel="nofollow">
-        <?= $this->icon('print', 'icon-link__icon')?>
-        <span class="icon-link__label">
-          <?= $this->transEsc('Print')?>
-        </span>
-      </a>
-    </li> -->
+    <?php if (method_exists($this->driver, 'getLrBibliography')): ?>
+      <li><button type="button" class="lr-copy" aria-label="<?=$this->transEscAttr('LREnrich::copy_link')?>"
+        data-lr-copy="<?=$this->escapeHtmlAttr($this->recordLinker()->getUrl($this->driver, ['excludeSearchId' => true]))?>">
+        <?=$this->icon('external-link')?> <?=$this->transEsc('LREnrich::copy_link')?>
+      </button></li>
+    <?php endif; ?>
 
     <?php $exportFormats = $this->export()->getFormatsForRecord($this->driver); ?>
     <?php if (count($exportFormats) > 0): ?>
@@ -65,12 +63,9 @@ endif; ?>
         <?php foreach ($exportFormats as $exportFormat): ?>
         <li role="none">
           <a class="dropdown-item" <?php if ($this->export()->needsRedirect($exportFormat)):
-            ?>target="
-            <?= $this->escapeHtmlAttr($this->export()->getTargetWindow($exportFormat))?>"
+            ?>target="<?= $this->escapeHtmlAttr($this->export()->getTargetWindow($exportFormat))?>"
             <?php
-    endif; ?>href="
-            <?= $this->escapeHtmlAttr($this->recordLinker()->getActionUrl($this->driver, 'Export', [], '', ['excludeSearchId' => true]))?>?style=
-            <?= $this->escapeHtmlAttr($exportFormat)?>"
+    endif; ?>href="<?= $this->escapeHtmlAttr($this->recordLinker()->getActionUrl($this->driver, 'Export', [], '', ['excludeSearchId' => true]))?>?style=<?= $this->escapeHtmlAttr($exportFormat)?>"
             rel="nofollow" role="menuitem">
             <?= $this->transEsc('export_to', ['%%target%%' => $this->translate($this->export()->getLabelForFormat($exportFormat))])?>
           </a>

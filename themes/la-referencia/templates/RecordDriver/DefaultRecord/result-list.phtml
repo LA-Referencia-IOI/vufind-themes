@@ -1,12 +1,13 @@
 <?php
 $recordLinker = $this->recordLinker($this->results);
+$lrRow = !empty($this->layout()->lrList) && method_exists($this->driver, 'getLrBibliography') && !$this->driver->isCollection();
 $largeImage = $this->record($this->driver)->getThumbnail('large');
 $linkAttributes = $largeImage ? ['href' => $largeImage, 'data-lightbox-image' => 'true'] : [];
 $coverDetails = $this->record($this->driver)->getCoverDetails('result-list', 'medium', $linkAttributes);
 $cover = $coverDetails['html'];
 $thumbnail = false;
 $thumbnailAlignment = $this->record($this->driver)->getThumbnailAlignment('result');
-if ($cover):
+if ($cover && !$lrRow):
   ob_start(); ?>
 <div class="media-<?= $thumbnailAlignment?> <?= $this->escapeHtmlAttr($coverDetails['size'])?>">
   <?= $cover?>
@@ -33,7 +34,11 @@ $identifierLinksHtml = $this->identifierLinker($this->driver, 'results');
 $urls = $this->record($this->driver)->getLinkDetails($openUrlActive);
 ?>
 
-      <!-- result-formats moved inline -->
+      <?php if ($lrRow): ?>
+        <?=$this->context($this)->renderInContext('RecordDriver/DefaultRecord/lr-result.phtml', [
+            'recordLinker' => $recordLinker, 'urls' => is_array($urls) ? $urls : [],
+        ])?>
+      <?php else: ?>
 
 
       <h2>
@@ -131,6 +136,7 @@ endforeach; ?>
         <?php endif; ?>
       </div>
 
+      <?php endif; ?>
       <?php if (!$this->driver->isCollection()): ?>
       <?php if ($snippet = $this->driver->getHighlightedSnippet()): ?>
       <?php if (!empty($snippet['caption'])): ?>
@@ -260,7 +266,7 @@ endif; ?>
       <a href="<?= $this->escapeHtmlAttr($recordLinker->getActionUrl($this->driver, 'Save'))?>" data-lightbox
         class="save-record result-link icon-link" data-id="<?= $this->escapeHtmlAttr($this->driver->getUniqueId())?>">
         <?= $this->icon('user-favorites', 'icon-link__icon')?>
-        <span class="result-link-label icon-link__label"><?= $this->transEsc('Add to favorites')?></span>
+        <span class="result-link-label icon-link__label"><?= $this->transEsc($lrRow ? 'LREnrich::save' : 'Add to favorites')?></span>
       </a>
       <?php
   elseif ($block = $this->permission()->getAlternateContent('feature.Favorites')): ?>

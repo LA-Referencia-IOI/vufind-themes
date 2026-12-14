@@ -34,7 +34,7 @@
   }
 ?>
 <?php if ($results->getResultTotal() > 0 || $hasVisibleCheckboxes): ?>
-  <h3><?=$this->transEsc($this->slot('side-facet-caption')->get('Refine Results')) ?></h3>
+  <h3 class="lr-filter-heading"><?=$this->transEsc($this->slot('side-facet-caption')->get('LREnrich::filters')) ?></h3>
   <?php if (($this->multiFacetsSelection ?? 'false') !== 'false' && $this->layout()->sideFacetsInstanceCounter === 1): ?>
     <?= $this->render('Recommend/SideFacets/multiFacetsSelection.phtml'); ?>
   <?php endif; ?>
@@ -50,25 +50,120 @@
 <?php if (!empty($sideFacetSet) && $results->getResultTotal() > 0): ?>
   <?php foreach ($sideFacetSet as $title => $cluster): ?>
     <?php $collapsed = in_array($title, $collapsedFacets); ?>
+    <?php
+      // Show a single institution selector, preserving an active legacy filter.
+      if ($title === 'institution' && !empty($sideFacetSet['instname_str'])
+          && !array_filter($cluster['list'], static fn ($value) => $value['isApplied'] || $value['isExcluded'])) {
+          continue;
+      }
+      // Existing links can use AND even when new selections use OR.
+      foreach ($cluster['list'] as $index => $entry) {
+          if ($entry['isApplied'] && $results->getParams()->hasFilter($title . ':' . $entry['value'])) {
+              $cluster['list'][$index]['operator'] = 'AND';
+          }
+      }
+      // Keep the full translated names in the glossary and active filters.
+      $licenses = [];
+      if ($title === 'enr_license_l1_str_mv') {
+          foreach ($cluster['list'] ?? [] as $index => $entry) {
+              $label = explode(' · ', $entry['displayText'], 2);
+              if (count($label) === 2) {
+                  $licenses[$label[0]] = $label[1];
+                  $cluster['list'][$index]['displayText'] = $label[0];
+              }
+          }
+      }
+      $ford = in_array($title, ['prd_ford_area_str_mv', 'prd_ford_field_str_mv'], true);
+      $guideId = 'lr-license-guide-' . (int)$this->layout()->sideFacetsInstanceCounter;
+    ?>
     <?php // Data-title attribute is for analytics use.  Do not remove. ?>
     <div class="facet-group" id="side-panel-<?=$this->escapeHtmlAttr($title) ?>" data-title="<?=$this->escapeHtmlAttr($cluster['label']) ?>">
-      <h3 class="facet-title">
-        <button class="title<?php if ($collapsed): ?> collapsed<?php endif ?>" data-bs-toggle="collapse" data-bs-target="#side-collapse-<?=$this->escapeHtmlAttr($title) ?>" >
-          <span class="facet-title"><?=$this->transEsc($cluster['label'])?></span>
-          <?=$this->icon('collapse', 'facet-title-icon') ?>
-        </button>
-      </h3>
+      <?php if ($ford): ?>
+        <div class="d-flex align-items-center ps-2">
+          <h3 class="facet-title mb-0"><?=$this->transEsc($cluster['label'])?></h3>
+          <button type="button" class="btn btn-link px-2 py-1 text-decoration-none" data-bs-toggle="collapse"
+            data-bs-target="#lr-help-<?=$title?>" aria-controls="lr-help-<?=$title?>" aria-expanded="false"
+            aria-label="<?=$this->transEscAttr('LREnrich::about')?>">ⓘ</button>
+          <button type="button" class="title w-auto flex-grow-1 justify-content-end<?=$collapsed ? ' collapsed' : ''?>"
+            data-bs-toggle="collapse" data-bs-target="#side-collapse-<?=$title?>" aria-controls="side-collapse-<?=$title?>"
+            aria-expanded="<?=$collapsed ? 'false' : 'true'?>" aria-label="<?=$this->transEscAttr($cluster['label'])?>">
+            <?=$this->icon('collapse', 'facet-title-icon')?>
+          </button>
+        </div>
+        <div class="collapse" id="lr-help-<?=$title?>">
+          <div class="small mx-2 mb-2 p-2 rounded bg-body-tertiary">
+            <?=$this->transEsc('LREnrich::model_credit')?> ·
+            <a href="<?=$this->escapeHtmlAttr($this->url('content-page', ['page' => 'ford']))?>"><?=$this->transEsc('LREnrich::about')?></a>
+          </div>
+        </div>
+      <?php elseif ($licenses): ?>
+        <div class="d-flex align-items-center ps-2">
+          <h3 class="facet-title mb-0 text-primary fw-bold"><?=$this->transEsc($cluster['label'])?></h3>
+          <button type="button" class="btn btn-link px-2 py-1 text-decoration-none fs-5 lh-1"
+              data-bs-toggle="collapse" data-bs-target="#<?=$guideId?>" aria-controls="<?=$guideId?>" aria-expanded="false"
+              aria-label="<?=$this->transEsc('LREnrich::license_guide')?>" title="<?=$this->transEsc('LREnrich::license_guide')?>">
+            <span aria-hidden="true">ⓘ</span>
+          </button>
+          <button type="button" class="title w-auto flex-grow-1 justify-content-end<?=$collapsed ? ' collapsed' : ''?>"
+              data-bs-toggle="collapse" data-bs-target="#side-collapse-enr_license_l1_str_mv"
+              aria-controls="side-collapse-enr_license_l1_str_mv" aria-expanded="<?=$collapsed ? 'false' : 'true'?>"
+              aria-label="<?=$this->transEsc($cluster['label'])?>">
+            <?=$this->icon('collapse', 'facet-title-icon')?>
+          </button>
+        </div>
+        <div class="collapse" id="<?=$guideId?>">
+          <div class="small mx-2 mb-2 p-2 rounded bg-body-tertiary">
+            <strong><?=$this->transEsc('LREnrich::license_guide')?></strong>
+            <dl class="mt-2 mb-0">
+              <?php foreach ($licenses as $code => $description): ?>
+                <dt><?=$this->escapeHtml($code)?></dt>
+                <dd class="mb-1"><?=$this->escapeHtml($description)?></dd>
+              <?php endforeach; ?>
+            </dl>
+          </div>
+        </div>
+      <?php else: ?>
+        <h3 class="facet-title">
+          <button class="title<?php if ($collapsed): ?> collapsed<?php endif ?>" data-bs-toggle="collapse" data-bs-target="#side-collapse-<?=$this->escapeHtmlAttr($title) ?>" >
+            <span class="facet-title"><?=$this->transEsc($cluster['label'])?></span>
+            <?=$this->icon('collapse', 'facet-title-icon') ?>
+          </button>
+        </h3>
+      <?php endif; ?>
       <div id="side-collapse-<?=$this->escapeHtmlAttr($title) ?>" role="listbox" class="collapse<?php if (!$collapsed): ?> show<?php endif ?>"<?php if (in_array($title, $forceUncollapsedFacets)): ?> data-force-uncollapsed="1"<?php endif ?>>
-        <?=
+        <?php
+          $parts = ['' => $cluster];
+          // Group fields by taxonomy, never by the independently predicted area.
+          if ($title === 'prd_ford_field_str_mv' && !empty($cluster['list'])) {
+              $parts = [];
+              foreach ($cluster['list'] as $entry) {
+                  $parent = explode('.', $entry['value'])[0];
+                  $parts[$parent] ??= ['list' => []] + $cluster;
+                  $parts[$parent]['list'][] = $entry;
+              }
+              ksort($parts);
+          }
+        ?>
+        <?php if (in_array($title, ['instname_str', 'institution', 'author_facet', 'topic_facet', 'reponame_str'], true) && count($cluster['list']) > 6): ?>
+          <input type="search" class="lr-find form-control" hidden aria-label="<?=$this->transEscAttr('LREnrich::find')?> · <?=$this->transEscAttr($cluster['label'])?>" placeholder="<?=$this->transEscAttr('LREnrich::find')?>">
+          <p class="lr-empty" hidden><?=$this->transEsc('LREnrich::no_values')?></p>
+        <?php endif; ?>
+        <?php foreach ($parts as $parent => $part): ?>
+          <?php if ($parent !== ''): ?>
+            <details open><summary><?=$this->transEsc('LREnrich::' . $parent)?></summary>
+          <?php endif; ?>
+          <?=
           $this->context($this)->renderInContext(
               'Recommend/SideFacets/facet.phtml',
               [
                   'facet' => $title,
-                  'cluster' => $cluster,
+                  'cluster' => $part,
                   'collapsedFacets' => $collapsedFacets,
               ]
           );
         ?>
+          <?php if ($parent !== ''): ?></details><?php endif; ?>
+        <?php endforeach; ?>
       </div>
     </div>
   <?php endforeach; ?>
