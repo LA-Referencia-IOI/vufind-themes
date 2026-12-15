@@ -56,7 +56,7 @@
         $selected = $params->hasFilter("$field:$code") || $params->hasFilter("~$field:$code");
         $areaLink = $selected ? null : $this->results->getUrlQuery()->addFacet($field, $code, $params->getFacetOperator($field));
       ?>
-      <a class="lr-prediction" <?php if ($areaLink): ?>href="<?=$areaLink?>"<?php endif; ?>><i class="fa fa-clone" aria-hidden="true"></i>
+      <a class="lr-prediction" title="<?=$this->transEscAttr('LREnrich::area_help')?>" <?php if ($areaLink): ?>href="<?=$areaLink?>"<?php endif; ?>><i class="fa fa-clone" aria-hidden="true"></i>
         <strong><?=$tr('predicted')?></strong> · <?=$tr($code)?></a>
     <?php endif; ?>
     <?php foreach ($links as $i => $link): ?>
