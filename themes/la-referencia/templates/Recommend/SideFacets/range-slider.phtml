@@ -10,13 +10,37 @@
   $safeBaseId = $this->escapeHtmlAttr($this->title);
   $isDateRange = $this->facet['type'] == 'date';
   $inputType = ($isDateRange || $this->title === 'publishDate') ? 'number' : 'text';
+  $years = [];
+  if ($this->title === 'publishDate') {
+      // Only summarize complete distributions from the entire result set.
+      $settings = $this->config()->get('facets')->Results_Settings;
+      $limit = (int)($settings->facet_limit_by_field->publishDate ?? $settings->facet_limit ?? 30);
+      $entries = $this->cluster['list'];
+      if ($limit <= 0 || count($entries) < $limit) {
+          foreach ($entries as $entry) {
+              if ($entry['count'] > 0 && preg_match('/^[1-9][0-9]{3}$/D', (string)$entry['value'])) {
+                  $years[(int)$entry['value']] = (int)$entry['count'];
+              }
+          }
+      }
+  }
+  $singleYear = count($years) === 1;
 ?>
+<?php if ($singleYear): ?>
+  <div class="d-flex justify-content-between align-items-center px-2 py-1">
+    <span><?=array_key_first($years)?></span>
+    <span class="badge text-bg-light"><?=number_format(reset($years))?></span>
+  </div>
+  <?php if (!array_filter($cleanValues, 'strlen')) { return; } ?>
+  <details class="px-2 pb-2">
+    <summary class="small text-primary"><?=$this->transEsc('LREnrich::change_year_range')?></summary>
+<?php endif; ?>
 <div class="facet">
   <form class="facet-range-form" name="<?=$safeBaseId?>Filter" id="<?=$safeBaseId?>Filter" data-name="<?=$safeBaseId?>" data-filter-field="<?=$this->escapeHtmlAttr($this->facet['type'])?>range[]">
     <?=$results->getUrlQuery()->asHiddenFields(['page' => '/./', 'filter' => "/^{$this->title}:.*/"])?>
     <input type="hidden" name="<?=$this->escapeHtmlAttr($this->facet['type'])?>range[]" value="<?=$this->escapeHtmlAttr($this->title)?>">
-    <?php if ($this->title === 'publishDate'): ?>
-      <?=$this->render('Recommend/SideFacets/lr-years.phtml', ['entries' => $this->cluster['list']])?>
+    <?php if (count($years) > 1): ?>
+      <?=$this->render('Recommend/SideFacets/lr-years.phtml', ['years' => $years])?>
     <?php endif; ?>
     <div class="date-fields">
       <?php $extraInputAttribs = ($this->facet['type'] == 'date') ? 'min="-9999" max="9999" ' : ''; ?>
@@ -33,7 +57,7 @@
         <input type="<?=$inputType?>" class="form-control" name="<?=$safeBaseId?>to" id="<?=$safeBaseId?>to" value="<?=$this->escapeHtmlAttr($cleanValues[1] ?? '')?>" <?=$extraInputAttribs?>>
       </div>
     </div>
-    <?php if ($isDateRange): ?>
+    <?php if ($isDateRange && !$singleYear): ?>
       <?php $options = $this->searchOptions($this->searchClassId); ?>
       <?=$this->component('date-range-slider', [
         'values' => $cleanValues,
@@ -47,3 +71,6 @@
     <input class="btn btn-outline-secondary" type="submit" value="<?=$this->transEscAttr($this->title === 'publishDate' ? 'LREnrich::apply' : 'Set')?>">
   </form>
 </div>
+<?php if ($singleYear): ?>
+  </details>
+<?php endif; ?>
