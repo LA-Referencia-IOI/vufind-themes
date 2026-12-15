@@ -97,6 +97,13 @@
         </dd>
       </div>
     <?php endif; ?>
+    <?php if (isset($data['rights_statement']) || isset($data['rights_statement_l2'])): ?>
+      <div class="lr-line"><dt><?=$tr('rights_statement')?></dt><dd>
+        <?php foreach ($data['rights_statement_l2'] ?? $data['rights_statement'] as $statement): ?>
+          <div><?=$tr($statement)?></div>
+        <?php endforeach; ?>
+      </dd></div>
+    <?php endif; ?>
     <?php foreach (['jurisdiction', 'copyright'] as $key): ?>
       <?php if (isset($data[$key])): ?>
         <div class="lr-line"><dt><?=$tr($key)?></dt><dd><?=implode(' · ', array_map($tr, $data[$key]))?></dd></div>
