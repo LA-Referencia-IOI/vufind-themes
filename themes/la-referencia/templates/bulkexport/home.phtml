@@ -4,19 +4,14 @@ $form->prepare();
 $form->setAttribute('action', $this->url('bulkexport-csv') . '?total=' . $this->total . '&type=' . $this->type);
 $form->setAttribute('method', 'post');
 
-$defFields = explode(',', $this->defFields);
-$defLabels = array();
-
-foreach ($defFields as $field) {
-	array_push($defLabels, $this->transEsc($field));
-}
-
-$selFields = explode(',', $this->selFields);
-$selLabels = array();
-
-foreach ($selFields as $field) {
-	array_push($selLabels, $this->transEsc($field));
-}
+$fieldLabel = function ($field) {
+	$field = trim($field);
+	$key = 'bulk_export_field_' . $field;
+	$label = $this->translate($key);
+	return $label === $key ? $field : $label;
+};
+$defLabels = array_map($fieldLabel, explode(',', $this->defFields));
+$selLabels = array_map($fieldLabel, explode(',', $this->selFields));
 
 echo $this->form()->openTag($form);
 ?>
@@ -25,44 +20,28 @@ echo $this->form()->openTag($form);
 	<h2><?= $this->transEsc('CSV Export') ?></h2>
 </div>
 
-<div style="max-width:500px">
-	<?= $this->transEsc('For searches with a very large number of records, the export file may not be available for immediate download. In this case, the download link will be sent later by email') ?>
+<?php if ($this->total > $this->maxRows): ?>
+	<div class="alert alert-warning" role="alert">
+		<?= $this->transEsc('bulk_export_limit_exceeded', ['%%limit%%' => $this->maxRows]) ?>
+	</div>
+<?php else: ?>
+<div style="margin-bottom: 15px">
+	<strong><?= $this->transEsc('bulk_export_default_fields') ?>:</strong>
+	<?= $this->escapeHtml(implode(', ', $defLabels)) ?>
 </div>
 
-<br>
-
 <?php if ($this->optionalFields): ?>
-	<div style="margin-bottom:10px" class="select">
-		<?php
-		echo $this->transEsc('default_fields') . implode(', ', $defLabels) . '<br>';
-		echo $this->transEsc('select_fields') . '<br><br>';
-		$fields = $form->get('fields');
-		$fields->setValueOptions($selLabels);
-		echo $this->formSelect($fields);
-		echo $this->formElementErrors($fields);
-		?></div>
-<?php endif; ?>
-
-<div class="checkbox-inline">
-	<?php
-	$primaryAbstract = $form->get('primaryAbstract');
-	echo $this->formCheckbox($primaryAbstract);
-	echo $this->formElementErrors($primaryAbstract);
-	echo $this->transEsc('Include primary abstract');
-	?></div>
-
-<br>
-
-<?php if ($this->foreignAbstract): ?>
-	<div style="margin-bottom:20px" class="checkbox-inline">
-		<?php
-		$foreignAbstract = $form->get('foreignAbstract');
-		echo $this->formCheckbox($foreignAbstract);
-		echo $this->formElementErrors($foreignAbstract);
-		echo $this->transEsc('Include foreign abstract');
-		?></div>
-<?php else: ?>
-	<br>
+	<fieldset style="float: none; width: 100%; padding: 0; margin-bottom: 15px">
+		<legend style="font-size: inherit; font-weight: bold"><?= $this->transEsc('bulk_export_select_fields') ?></legend>
+		<?php $fields = $form->get('fields'); ?>
+		<?php foreach ($selLabels as $index => $label): ?>
+			<div class="form-check">
+				<input class="form-check-input" type="checkbox" name="fields[]" id="bulk-export-field-<?= $index ?>" value="<?= $index ?>"<?= in_array((string) $index, (array) $fields->getValue(), false) ? ' checked' : '' ?>>
+				<label class="form-check-label" for="bulk-export-field-<?= $index ?>"><?= $this->escapeHtml($label) ?></label>
+			</div>
+		<?php endforeach; ?>
+		<?= $this->formElementErrors($fields) ?>
+	</fieldset>
 <?php endif; ?>
 
 <?php if ($this->encodingOption): ?>
@@ -76,13 +55,17 @@ echo $this->form()->openTag($form);
 <?php endif; ?>
 
 <?php if ($this->emailRequired): ?>
-	<div style="margin-bottom:20px" class="form-element">
+	<p><?= $this->transEsc('bulk_export_email_notice') ?></p>
+	<div class="mb-3" style="max-width: 500px">
+		<label class="form-label" for="bulk-export-email"><?= $this->transEsc('E-mail address') ?></label>
 		<?php
 		$email = $form->get('email');
-		echo $this->transEsc('E-mail');
+		$email->setAttribute('id', 'bulk-export-email');
+		$email->setAttribute('class', 'form-control');
 		echo $this->formEmail($email);
 		echo $this->formElementErrors($email);
-		?></div>
+		?>
+	</div>
 <?php endif; ?>
 
 <div style="margin-bottom:20px" class="form-element">
@@ -95,5 +78,6 @@ echo $this->form()->openTag($form);
 <div style="margin-bottom:20px">
 	<?= $this->formElement($form->get('send')->setValue($this->transEsc('Send'))) ?>
 </div>
+<?php endif; ?>
 
 <?= $this->form()->closeTag() ?>
