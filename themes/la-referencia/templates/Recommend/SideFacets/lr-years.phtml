@@ -1,19 +1,5 @@
 <?php
-  // Use the entire result set, never just the current page. Skip truncated distributions.
-  $years = [];
-  $settings = $this->config()->get('facets')->Results_Settings;
-  $limit = (int)($settings->facet_limit_by_field->publishDate ?? $settings->facet_limit ?? 30);
-  if ($limit > 0 && count($this->entries) >= $limit) {
-      return;
-  }
-  foreach ($this->entries as $entry) {
-      if (preg_match('/^[1-9][0-9]{3}$/D', (string)$entry['value'])) {
-          $years[(int)$entry['value']] = (int)$entry['count'];
-      }
-  }
-  if (!$years || max($years) < 1) {
-      return;
-  }
+  $years = $this->years;
   $start = min(array_keys($years));
   $end = max(array_keys($years));
   $step = (int)ceil(($end - $start + 1) / 30);

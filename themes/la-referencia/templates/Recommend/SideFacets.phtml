@@ -49,7 +49,20 @@
 <?php $sideFacetSet = $this->recommend->getFacetSet(); ?>
 <?php if (!empty($sideFacetSet) && $results->getResultTotal() > 0): ?>
   <?php foreach ($sideFacetSet as $title => $cluster): ?>
-    <?php $collapsed = in_array($title, $collapsedFacets); ?>
+    <?php
+      // Render both rights fields together while preserving their native filter URLs.
+      $statements = 'enr_rights_statement_str_mv';
+      $notices = 'enr_has_copyright_str_mv';
+      if ($title === $notices && !empty($sideFacetSet[$statements]['list'])) {
+          continue;
+      }
+      $isRights = in_array($title, [$statements, $notices], true);
+      if ($isRights) {
+          $cluster['label'] = 'LREnrich::rights_statement';
+      }
+      $collapsed = in_array($title, $collapsedFacets)
+          && !($isRights && array_intersect([$statements, $notices], $forceUncollapsedFacets));
+    ?>
     <?php
       // Show a single institution selector, preserving an active legacy filter.
       if ($title === 'institution' && !empty($sideFacetSet['instname_str'])
@@ -92,7 +105,7 @@
         </div>
         <div class="collapse" id="lr-help-<?=$title?>">
           <div class="small mx-2 mb-2 p-2 rounded bg-body-tertiary">
-            <?=$this->transEsc('LREnrich::model_credit')?> ·
+            <?=$this->transEsc('LREnrich::model_credit')?>
             <a href="<?=$this->escapeHtmlAttr($this->url('content-page', ['page' => 'ford']))?>"><?=$this->transEsc('LREnrich::about')?></a>
           </div>
         </div>
@@ -133,6 +146,9 @@
       <div id="side-collapse-<?=$this->escapeHtmlAttr($title) ?>" role="listbox" class="collapse<?php if (!$collapsed): ?> show<?php endif ?>"<?php if (in_array($title, $forceUncollapsedFacets)): ?> data-force-uncollapsed="1"<?php endif ?>>
         <?php
           $parts = ['' => $cluster];
+          if ($title === $statements && !empty($sideFacetSet[$notices]['list'])) {
+              $parts[$notices] = $sideFacetSet[$notices];
+          }
           // Group fields by taxonomy, never by the independently predicted area.
           if ($title === 'prd_ford_field_str_mv' && !empty($cluster['list'])) {
               $parts = [];
@@ -149,20 +165,20 @@
           <p class="lr-empty" hidden><?=$this->transEsc('LREnrich::no_values')?></p>
         <?php endif; ?>
         <?php foreach ($parts as $parent => $part): ?>
-          <?php if ($parent !== ''): ?>
+          <?php if (!$isRights && $parent !== ''): ?>
             <details open><summary><?=$this->transEsc('LREnrich::' . $parent)?></summary>
           <?php endif; ?>
           <?=
           $this->context($this)->renderInContext(
               'Recommend/SideFacets/facet.phtml',
               [
-                  'facet' => $title,
+                  'facet' => $parent === $notices ? $notices : $title,
                   'cluster' => $part,
                   'collapsedFacets' => $collapsedFacets,
               ]
           );
         ?>
-          <?php if ($parent !== ''): ?></details><?php endif; ?>
+          <?php if (!$isRights && $parent !== ''): ?></details><?php endif; ?>
         <?php endforeach; ?>
       </div>
     </div>

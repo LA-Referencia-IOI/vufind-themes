@@ -48,6 +48,8 @@ format = Format
 publishDate = "LREnrich::year"
 eu_rights_str_mv = Access
 enr_license_l1_str_mv = "LREnrich::license"
+enr_rights_statement_str_mv = "LREnrich::rights_statement"
+enr_has_copyright_str_mv = "LREnrich::rights_statement"
 prd_ford_area_str_mv = "LREnrich::area"
 ;prd_ford_field_str_mv = "LREnrich::field"
 instname_str = Institution
@@ -65,10 +67,12 @@ dateRangeFieldType[publishDateRange] = DateRangeField
 facet_limit_by_field[publishDate] = 500
 facet_limit_by_field[prd_ford_field_str_mv] = 50
 collapsedFacets = instname_str,reponame_str,language,author_facet,topic_facet
-orFacets = network_name_str,format,eu_rights_str_mv,enr_license_l1_str_mv,prd_ford_area_str_mv,instname_str,reponame_str,language,author_facet,topic_facet
+orFacets = network_name_str,format,eu_rights_str_mv,enr_license_l1_str_mv,enr_rights_statement_str_mv,enr_has_copyright_str_mv,prd_ford_area_str_mv,instname_str,reponame_str,language,author_facet,topic_facet
 
 [Advanced_Settings]
 translated_facets[] = enr_license_l1_str_mv:LREnrich
+translated_facets[] = enr_rights_statement_str_mv:LREnrich
+translated_facets[] = enr_has_copyright_str_mv:LREnrich
 translated_facets[] = prd_ford_area_str_mv:LREnrich
 translated_facets[] = prd_ford_field_str_mv:LREnrich
 
@@ -112,3 +116,11 @@ No schema change or reindex is needed when these values are already available. I
 Deploy the updated harvester crosswalk in `config/mdfcrosswalks/xoai2vufind5.xsl` and reindex existing records from XOAI to recover descriptions previously omitted. The LR profile inherits this change. Solr still stores one `description` string. The crosswalk removes empty and duplicate values, provenance and common deposit notes, then joins descriptions longest first with one blank line between them. Length does not imply language preference.
 
 The driver preserves paragraph order and falls back to `summary` only if no usable description remains. The theme preserves line breaks in the record, Description tab and bibliographic results. To verify, expand a bilingual abstract with a longer second source value and check that it appears first, followed by a blank line and the shorter text.
+
+## Rights statements and copyright
+
+Reindex existing records with the updated vufind5lr crosswalk. RightsStatements.org codes use `enr_rights_statement_str_mv` for filtering and `enr_rights_statement_l2_str_mv` for versioned details. The Copyright notice option under Rights statement uses `enr_has_copyright_str_mv` with value `copyright_present` whenever an original notice exists in `enr_copyright_str_mv`. Records can match both filters.
+
+The RC7 vufind5lr crosswalk routes RE_ values to separate rights_statement and rights_statement_l2 fields. The driver exposes both independently of copyright and licenses. After reindexing, NO_LICENSE in enr_license_l1_str_mv means that the index found no L1 license, including records awaiting evaluation. Exclude that marker from license coverage counts. Refresh the LREnrich language cache after installing the updated files.
+
+The sidebar groups both fields under Rights statement even when only generic notices exist. Selecting a notice and a RightsStatements.org code requires both conditions. License remains a separate panel. Sites already indexing both fields can deploy this layout by updating the template, facet settings and translations and refreshing configuration and language caches.
