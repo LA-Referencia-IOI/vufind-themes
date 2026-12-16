@@ -498,3 +498,12 @@ footer {
     }
   }
 }
+
+.template-dir-search .dropdown-item{
+  color: var(--lr-blue);
+  border: 1px solid #c9d6e2;
+}
+
+.template-dir-search .dropdown-item:focus, .dropdown-item:hover{
+  background: #f1f5f9;
+}

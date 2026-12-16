@@ -173,3 +173,5 @@
   .lr-results .lr-meta {gap:7px 10px}
   #search-sidebar {border-radius:0}
 }
+#lr-search-export-toggle{ background: #fff;color: var(--lr-blue);border: 1px solid #c9d6e2;border-radius: 6px;   padding: 6px 10px;}
+#lr-search-export-toggle:hover{background: #f1f5f9;}

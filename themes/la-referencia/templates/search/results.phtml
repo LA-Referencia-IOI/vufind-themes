@@ -90,9 +90,20 @@ $this->assetManager()->appendScriptString('var multiFacetsSelection = "' . $this
     </div>
 
     <?php /* CSV export */ ?>
-    <a href="<?= $this->url('bulkexport-home') . '?total=' . $recordTotal . '&type=csv' ?>" data-lightbox>
+    <!-- <a href="<?= $this->url('bulkexport-home') . '?total=' . $recordTotal . '&type=csv' ?>" data-lightbox>
       <i class="fa fa-external-link" aria-hidden="true"></i> <?= $this->transEsc('CSV Export') ?>
-    </a>
+    </a> -->
+
+    <div class="dropdown export">
+      <button style="width: 140px;" id="lr-search-export-toggle" class="dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-controls="search-export-options">
+        <i class="fa fa-file-export"></i>
+        <?= $this->transEsc('Export') ?>
+      </button>
+      <ul class="dropdown-menu" id="search-export-options" aria-labelledby="search-export-toggle">
+        <li><a class="dropdown-item" href="<?= $this->url('bulkexport-home') . '?total=' . $recordTotal . '&amp;type=ris' ?>" data-lightbox><i class="fa fa-file-text-o" aria-hidden="true"></i> <?= $this->transEsc('Export RIS') ?></a></li>
+        <li><a class="dropdown-item" href="<?= $this->url('bulkexport-home') . '?total=' . $recordTotal . '&amp;type=csv' ?>" data-lightbox><i class="fa fa-file-excel-o" aria-hidden="true"></i> <?= $this->transEsc('Export CSV') ?></a></li>
+      </ul>
+    </div>
     <?php /* End CSV export */ ?>
 
     <?php if ($recordTotal > 0): ?>
