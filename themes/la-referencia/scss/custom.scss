@@ -499,9 +499,13 @@ footer {
   }
 }
 
+.template-dir-search  .dropdown-menu{
+  --bs-dropdown-border-color: #c9d6e2;
+  border-color: 1px solid #c9d6e2;
+}
+
 .template-dir-search .dropdown-item{
   color: var(--lr-blue);
-  border: 1px solid #c9d6e2;
 }
 
 .template-dir-search .dropdown-item:focus, .dropdown-item:hover{
