@@ -511,3 +511,9 @@ footer {
 .template-dir-search .dropdown-item:focus, .dropdown-item:hover{
   background: #f1f5f9;
 }
+
+
+.template-dir-search .dropdown-item.active, .template-dir-search .dropdown-item:active{
+  background: #e8f1fa;
+  color: var(--lr-blue);
+}
