@@ -22,6 +22,18 @@ php -r 'require "vendor/autoload.php"; exit(method_exists(\LAReferencia\RecordDr
 
 The autoload check alone cannot confirm the active driver. Verify the rendered record and search markup as well. A missing driver can silently select the legacy layout.
 
+## Sustainable Development Goals
+
+The optional `ods` entry in `getLrEnrichments()` maps each indexed goal code to its score or null. Pair by code regardless of array order. A missing, invalid or conflicting score leaves the label visible without a percentage. The record displays model scores independently of FORD confidence bands. Existing snapshots without SDGs require no changes. To populate scores, reindex XOAI containing both the code and its probability within each occurrence.
+
+### RC7 indexing and rollout
+
+1. Install the companion [record driver](https://github.com/LA-Referencia-IOI/vufind/pull/4). Keep the existing indexed, stored, multi-valued Solr string fields. If the portal restricts returned fields, include both SDG fields listed below.
+2. In ImportEnrichments, map producer `ods` and source `dc.subject.ods` to `dc.subject.prd_ods`. The new rule publishes all top-level scalar properties together. Review these properties before publishing. Remove the old per-mapping `property` selector and retain the property inside an optional condition. For example, use `{"property":"probability","operator":"gte","threshold":0.40}` as the condition.
+3. For an indexing rollout, validate affected records and index their published XOAI with `vufind5lr`. The crosswalk reads older flat FORD and license qualifiers too. A code-only snapshot cannot recover missing scores by reindexing alone.
+4. Merge the facet settings and all four language files below. Refresh configuration and language caches. Verify the [Colombia example](ACCEPTANCE.md#colombia-4201) before enabling the change elsewhere.
+5. For a UI rollback, restore the previous theme, facet configuration and translations together, then restore the driver if necessary. Additional Solr fields can remain in place.
+
 ## Theme repository
 
 | Files under `themes/la-referencia/` | Review focus |
@@ -51,6 +63,7 @@ enr_license_l1_str_mv = "LREnrich::license"
 enr_rights_statement_str_mv = "LREnrich::rights_statement"
 enr_has_copyright_str_mv = "LREnrich::rights_statement"
 prd_ford_area_str_mv = "LREnrich::area"
+prd_ods_str_mv = "LREnrich::ods"
 ;prd_ford_field_str_mv = "LREnrich::field"
 instname_str = Institution
 reponame_str = Repository
@@ -65,15 +78,17 @@ dateRangeFieldType[publishDateRange] = DateRangeField
 
 [Results_Settings]
 facet_limit_by_field[publishDate] = 500
+facet_limit_by_field[prd_ods_str_mv] = 17
 facet_limit_by_field[prd_ford_field_str_mv] = 50
 collapsedFacets = instname_str,reponame_str,language,author_facet,topic_facet
-orFacets = network_name_str,format,eu_rights_str_mv,enr_license_l1_str_mv,enr_rights_statement_str_mv,enr_has_copyright_str_mv,prd_ford_area_str_mv,instname_str,reponame_str,language,author_facet,topic_facet
+orFacets = network_name_str,format,eu_rights_str_mv,enr_license_l1_str_mv,enr_rights_statement_str_mv,enr_has_copyright_str_mv,prd_ford_area_str_mv,prd_ods_str_mv,instname_str,institution,reponame_str,language,author_facet,topic_facet
 
 [Advanced_Settings]
 translated_facets[] = enr_license_l1_str_mv:LREnrich
 translated_facets[] = enr_rights_statement_str_mv:LREnrich
 translated_facets[] = enr_has_copyright_str_mv:LREnrich
 translated_facets[] = prd_ford_area_str_mv:LREnrich
+translated_facets[] = prd_ods_str_mv:LREnrich
 translated_facets[] = prd_ford_field_str_mv:LREnrich
 
 [LRRecord]
@@ -94,6 +109,8 @@ The portal reads Solr documents. It does not open enrichment SQLite files. Check
 
 | Solr fields | Required behavior for the feature |
 |---|---|
+| `prd_ods_str_mv` | Multi-valued SDG codes from `ODS-01` to `ODS-17`. Use these codes for filters and translate them with LREnrich. |
+| `prd_ods_prob_str_mv` | Stored strings such as `ODS-04&#124;0.81149`. Each string pairs one code with its own model score. |
 | `prd_ford_area_str_mv`, `prd_ford_field_str_mv` | Stored FORD codes. Index for filtering and faceting. The driver uses the first code of each prediction. Never substitute the derived enr_ford_area_str_mv. |
 | `prd_ford_area_prob_f`, `prd_ford_field_prob_f` | Stored single numeric scores in [0,1]. Each controls its own displayed indicator. |
 | `prd_ford_area_adv_f`, `prd_ford_field_adv_f` | Single numeric margins retained for technical use. The UI does not use them to classify confidence. |

@@ -86,17 +86,18 @@
               }
           }
       }
+      $ods = $title === 'prd_ods_str_mv';
       $ford = in_array($title, ['prd_ford_area_str_mv', 'prd_ford_field_str_mv'], true);
       $guideId = 'lr-license-guide-' . (int)$this->layout()->sideFacetsInstanceCounter;
     ?>
     <?php // Data-title attribute is for analytics use.  Do not remove. ?>
     <div class="facet-group" id="side-panel-<?=$this->escapeHtmlAttr($title) ?>" data-title="<?=$this->escapeHtmlAttr($cluster['label']) ?>">
-      <?php if ($ford): ?>
+      <?php if ($ford || $ods): ?>
         <div class="d-flex align-items-center ps-2">
           <h3 class="facet-title mb-0"><?=$this->transEsc($cluster['label'])?></h3>
           <button type="button" class="btn btn-link px-2 py-1 text-decoration-none" data-bs-toggle="collapse"
             data-bs-target="#lr-help-<?=$title?>" aria-controls="lr-help-<?=$title?>" aria-expanded="false"
-            aria-label="<?=$this->transEscAttr('LREnrich::about')?>">ⓘ</button>
+            aria-label="<?=$this->transEscAttr($ods ? 'LREnrich::ods_about' : 'LREnrich::about')?>">ⓘ</button>
           <button type="button" class="title w-auto flex-grow-1 justify-content-end<?=$collapsed ? ' collapsed' : ''?>"
             data-bs-toggle="collapse" data-bs-target="#side-collapse-<?=$title?>" aria-controls="side-collapse-<?=$title?>"
             aria-expanded="<?=$collapsed ? 'false' : 'true'?>" aria-label="<?=$this->transEscAttr($cluster['label'])?>">
@@ -105,8 +106,12 @@
         </div>
         <div class="collapse" id="lr-help-<?=$title?>">
           <div class="small mx-2 mb-2 p-2 rounded bg-body-tertiary">
-            <?=$this->transEsc('LREnrich::model_credit')?>
-            <a href="<?=$this->escapeHtmlAttr($this->url('content-page', ['page' => 'ford']))?>"><?=$this->transEsc('LREnrich::about')?></a>
+            <?php if ($ods): ?>
+              <?=$this->transEsc('LREnrich::ods_help')?>
+            <?php else: ?>
+              <?=$this->transEsc('LREnrich::model_credit')?>
+              <a href="<?=$this->escapeHtmlAttr($this->url('content-page', ['page' => 'ford']))?>"><?=$this->transEsc('LREnrich::about')?></a>
+            <?php endif; ?>
           </div>
         </div>
       <?php elseif ($licenses): ?>

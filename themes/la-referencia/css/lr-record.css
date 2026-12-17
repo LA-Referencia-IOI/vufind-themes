@@ -65,6 +65,9 @@
 .lr-high{--fg:#11603d;--bg:#def4e7;--dot:#188550}
 .lr-medium{--fg:#784600;--bg:#fff0ce;--dot:#c57b05}
 .lr-low{--fg:#475569;--bg:#e6ebf1;--dot:#64748b}
+.lr-ods{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
+.lr-ods+.lr-ods{margin-top:8px}
+.lr-ods-score{font-variant-numeric:tabular-nums;font-weight:600;font-size:14px;color:#145c63;background:#deefef;padding:4px 11px;border-radius:20px;white-space:nowrap}
 .lr-sheet button.lr-score{display:inline-flex;align-items:center;gap:8px;flex:none;border-radius:20px;padding:7px 11px;color:var(--fg);background:var(--bg);font-size:13px;font-weight:550;min-height:36px}
 .lr-score::before,.lr-range span:first-child::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--dot);flex:none}
 .lr-sheet button.lr-score:hover{text-decoration:none;box-shadow:0 0 0 1px var(--fg)}

@@ -1,5 +1,19 @@
 # Acceptance and test evidence
 
+## Colombia 4201
+
+Local Docker verification used two real records from snapshot 4201. The test applied the crosswalk to their published XOAI samples and sent those documents to a local Solr core. It covered a sample of the network.
+
+| Record | Publication threshold | Expected result |
+|---|---|---|
+| `oai:repositorio.unal.edu.co:unal/58686` | 0.30 | ODS-04 at 81.15% and ODS-16 at 38.05% |
+| Same record | 0.40 | Only ODS-04 at 81.15% |
+| `oai:repository.urosario.edu.co:10336/32651` | 0.30 | No SDG row. FORD and CC BY-NC-ND 2.5 Colombia remain visible. |
+
+At 0.30, filter the sample to Colombia. Each goal counts one document. Select goal 16 and check that only the first record remains. Open that record and follow the goal 4 link back to search. Confirm that the active filter uses a translated name and the query uses `prd_ods_str_mv` with the stable code. Repeat the label and percentage checks in Spanish, English and Portuguese. Verify that neither the codes nor the scores have been added to the original subjects or general search text.
+
+The auxiliary `prd_ods_prob_str_mv` field pairs each code and score within one string. Reverse the pair order in the driver test and confirm that scores stay with the same codes. Remove a pair to check the label-only fallback. The record displays model scores as percentages without applying FORD confidence bands.
+
 ## Repeatable checks
 
 Set CODE to the absolute path of the companion vufind checkout and THEME to the absolute path of this repository. See [runtime setup](README.md). The driver test runs on patched checkouts without a database or network. It checks catalog parity, FORD labels, independent predictions, default and custom thresholds, invalid values and the absence of enrichment data.
