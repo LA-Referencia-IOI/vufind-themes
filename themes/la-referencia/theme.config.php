@@ -8,6 +8,13 @@ return [
         ['file' => 'print.css', 'disabled' => true],
         ['file' => 'https://cdn.jsdelivr.net/gh/LA-Referencia-IOI/vufind@la-referencia-prd/themes/bootstrap5/css/print.css', 'media' => 'print'],
     ],
+    'icons' => [
+        'sets' => [
+            'FontAwesome' => [
+                'src' => 'https://cdn.jsdelivr.net/gh/LA-Referencia-IOI/vufind-themes@main/themes/la-referencia/css/compiled.css',
+            ],
+        ],
+    ],
     'js' => [
         ['file' => 'https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js', 'priority' => 130],
         ['file' => 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js', 'priority' => 140],
