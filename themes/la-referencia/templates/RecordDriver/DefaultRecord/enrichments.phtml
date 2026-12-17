@@ -74,6 +74,23 @@
         </dd>
       </div>
     <?php endforeach; ?>
+    <?php if (!empty($data['ods'])): ?>
+      <div class="lr-line">
+        <dt><?=$tr('ods')?></dt>
+        <dd>
+          <?php foreach ($data['ods'] as $code => $score): ?>
+            <div class="lr-ods">
+              <a class="lr-value" href="<?=$link('prd_ods_str_mv', $code)?>"><?=$tr($code)?></a>
+              <?php if ($score !== null): ?>
+                <span class="lr-ods-score" title="<?=$tr('ods_score')?>">
+                  <span class="visually-hidden"><?=$tr('ods_score')?> </span><?=$percent(round($score, 4))?>
+                </span>
+              <?php endif; ?>
+            </div>
+          <?php endforeach; ?>
+        </dd>
+      </div>
+    <?php endif; ?>
     <?php if (isset($data['license_l1']) || isset($data['license_l2'])): ?>
       <div class="lr-line"><dt><?=$tr('license_found')?></dt>
         <dd>

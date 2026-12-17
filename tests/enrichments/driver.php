@@ -17,7 +17,7 @@ function check($ok, $message) {
     if (!$ok) throw new Exception($message);
 }
 class View {
-    public $Results, $LRRecord;
+    public $Results, $LRRecord, $userLang;
     function layout() {return $this;}
     public $driver;
     public $lang;
@@ -48,6 +48,7 @@ $uy=[
 ];
 foreach (['es','en','pt-br','pt'] as $locale) {
     $v=new View();
+    $v->userLang = $locale;
     $v->lang=parse_ini_file("$themes/local/languages/LREnrich/$locale.ini",false,INI_SCANNER_RAW);
     $keys ??= array_keys($v->lang);
     check(array_keys($v->lang)===$keys && count($keys)>=85,'translation parity');
@@ -57,13 +58,20 @@ foreach (['es','en','pt-br','pt'] as $locale) {
     $v->Results=(object)$base;
     $v->driver=new Driver([]);
     check($v->render()==='', 'empty');
+    check(isset($base['prd_ods_str_mv']), 'SDG facet');
+    for ($i=1; $i<=17; $i++) check(!empty($v->lang[sprintf('ODS-%02d', $i)]), 'missing goal');
+    $v->driver = new Driver(['prd_ods_str_mv'=>['ODS-04', 'ODS-16'], 'prd_ods_prob_str_mv'=>['ODS-16|0.380516']]);
+    $goals = $v->render();
+    check(str_contains($goals, $v->lang['ODS-04']) && str_contains($goals, $v->lang['ODS-16']), 'goal labels');
+    check(substr_count($goals, 'class="lr-ods-score"') === 1 && str_contains($goals, $locale === 'en' ? '38.05%' : '38,05 %'), 'goal score');
+    check(str_contains($goals, 'prd_ods_str_mv%3A%22ODS-16%22'), 'goal filter');
     $v->driver=new Driver($uy);
     check(!str_contains($v->render(), 'id="lr-field"'), 'legacy visibility');
     $v->LRRecord = (object)['show_field' => true];
     $html = $v->render();
     foreach ([$v->lang['3'], $v->lang['1.6'], '/Content/ford', 'CC BY 4.0',
               $v->lang['international'], 'lr-score lr-high', 'lr-score lr-medium',
-              '67,84', '43,05'] as $s) check(str_contains($html, $s), $s);
+              $locale === 'en' ? '67.84' : '67,84', $locale === 'en' ? '43.05' : '43,05'] as $s) check(str_contains($html, $s), $s);
     $v->LRRecord = (object)['medium_min'=>.45, 'high_above'=>.70, 'show_field'=>true];
     $html = $v->render();
     check(str_contains($html, 'lr-score lr-medium') && str_contains($html, 'lr-score lr-low'), 'custom');
